@@ -2,10 +2,10 @@ name: Build iOS 18 IPA
 # Fork-only workflow: builds an unsigned IPA of the iOS 18 backport on a GitHub-hosted runner.
 on:
   push:
-    branches: [ios18]
+    branches: [ios18, ios18-sym]
   workflow_dispatch:
 concurrency:
-  group: build-ios18
+  group: build-${{ github.ref_name }}
   cancel-in-progress: true
 jobs:
   build:
@@ -50,6 +50,25 @@ jobs:
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
             GCC_OPTIMIZATION_LEVEL=s SWIFT_OPTIMIZATION_LEVEL=-O \
             2>&1 | tee "$LOG_PATH/build.log"
+      - name: Symbolicate crash frames
+        if: success()
+        run: |
+          dsym="$ARCHIVE_PATH/dSYMs/EhPanda.app.dSYM"
+          dwarfdump --uuid "$dsym" || true
+          dwarfdump --uuid "$ARCHIVE_PATH/Products/Applications/EhPanda.app/EhPanda" || true
+          if [ -f .github/crash-offsets.txt ]; then
+            while read -r offset; do
+              [ -z "$offset" ] && continue
+              addr=$(printf '0x%x' $((0x100000000 + offset)))
+              echo "$offset -> $(atos -arch arm64 -o "$dsym/Contents/Resources/DWARF/EhPanda" -l 0x100000000 "$addr")"
+            done < .github/crash-offsets.txt
+          fi
+      - name: Upload dSYMs
+        if: success()
+        uses: actions/upload-artifact@v5
+        with:
+          name: EhPanda-dSYMs
+          path: ${{ env.ARCHIVE_PATH }}/dSYMs
       - name: Collect errors
         if: always()
         run: |

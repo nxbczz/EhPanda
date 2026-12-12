@@ -70,7 +70,11 @@ let sharedSwiftSettings: [PackageDescription.SwiftSetting] = [
     .enableUpcomingFeature("InferIsolatedConformances"),
     .enableUpcomingFeature("InternalImportsByDefault"),
     .enableUpcomingFeature("MemberImportVisibility"),
-    .enableUpcomingFeature("NonisolatedNonsendingByDefault")
+    .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+    // iOS 18 backport: SwiftUI on iOS 18 evaluates some view closures (list rows, menu contents) on its async render
+    // thread. Swift 6 asserts that each main-actor closure runs on the main thread and traps there, which the iOS 27
+    // SwiftUI never triggers; without the runtime check the closures run as they would in a Swift 5 build.
+    .unsafeFlags(["-Xfrontend", "-disable-dynamic-actor-isolation"])
 ]
 
 // MARK: Module
