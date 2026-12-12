@@ -21,7 +21,7 @@ private struct ResponseParsingError: Error {
 /// parse failure and its response context, which is the diagnostic the user is shown. Surfacing
 /// the repair attempt's own error instead would replace that context with a strictly less useful
 /// one, so it is deliberately discarded here rather than logged.
-private func repairedHTMLDocument(from data: Data) -> any HTMLDocument? {
+private func repairedHTMLDocument(from data: Data) -> (any HTMLDocument)? {
     do {
         return try Kanna.HTML(html: data.utf8InvalidCharactersRipped, encoding: .utf8)
     } catch {

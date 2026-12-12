@@ -2,6 +2,7 @@ import AppComponents
 public import AppModels
 import AppTools
 import AutomationIdentifiers
+import Backport
 import Kingfisher
 import SFSafeSymbols
 import Sharing
@@ -123,7 +124,7 @@ public struct GalleryThumbnailCell: View {
         } icon: {
             Image(systemSymbol: .starFill)
         }
-        .labelIconToTitleSpacing(2)
+        .backportLabelIconToTitleSpacing(2)
         .lineLimit(1)
     }
 
@@ -261,7 +262,7 @@ public struct GalleryThumbnailCell: View {
                 Image(systemSymbol: .photoOnRectangleAngled)
                     .imageScale(.medium)
             }
-            .labelIconToTitleSpacing(2)
+            .backportLabelIconToTitleSpacing(2)
         }
     }
 

@@ -1,5 +1,6 @@
 public import AppModels
 import AppTools
+import Backport
 import CasePathsCore
 public import Resources
 import SFSafeSymbols
@@ -17,7 +18,7 @@ public struct LoadingView: View {
         ProgressView(title)
             .padding(.vertical, 14)
             .padding(.horizontal, 20)
-            .glassEffect(in: .rect(cornerRadius: 14))
+            .backportGlassEffect(in: .rect(cornerRadius: 14))
     }
 }
 
@@ -70,7 +71,7 @@ public struct NotLoginView: View {
             Label(.needLogin, systemSymbol: .personCropCircleBadgeQuestionmarkFill)
         } actions: {
             Button(.RLocalizable.login, action: action)
-                .buttonStyle(.glass(.regular.tint(.init(.systemGray5))))
+                .backportGlassButtonStyle(.regular.tint(.init(.systemGray5)))
                 .interactiveHover(.highlight, in: .capsule)
                 .padding()
         }
@@ -126,16 +127,16 @@ public struct ErrorView: View {
             if let secondaryTitle, let secondaryAction {
                 VStack(spacing: 8) {
                     Button(secondaryTitle, action: secondaryAction)
-                        .buttonStyle(.glass(.regular.tint(.init(.systemGray5))))
+                        .backportGlassButtonStyle(.regular.tint(.init(.systemGray5)))
                     if let action {
                         Button(buttonTitle, action: action)
-                            .buttonStyle(.glass(.regular.tint(.init(.systemGray5))))
+                            .backportGlassButtonStyle(.regular.tint(.init(.systemGray5)))
                     }
                 }
                 .padding()
             } else if let action {
                 Button(buttonTitle, action: action)
-                    .buttonStyle(.glass(.regular.tint(.init(.systemGray5))))
+                    .backportGlassButtonStyle(.regular.tint(.init(.systemGray5)))
                     .interactiveHover(.highlight, in: .capsule)
                     .padding()
             }

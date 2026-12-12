@@ -303,7 +303,7 @@ extension DownloadCoordinator {
     /// through to the raw-content or status-code classifiers, so malformed markup — which is the
     /// ordinary shape of the truncated or non-HTML payloads this probe is pointed at — is the
     /// expected negative answer rather than a failure worth logging.
-    func probeHTMLDocument(_ data: Data) -> any HTMLDocument? {
+    func probeHTMLDocument(_ data: Data) -> (any HTMLDocument)? {
         do {
             return try Kanna.HTML(html: data, encoding: .utf8)
         } catch {

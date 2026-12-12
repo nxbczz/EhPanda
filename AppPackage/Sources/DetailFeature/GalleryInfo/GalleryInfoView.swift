@@ -1,5 +1,6 @@
 import AppModels
 import AppTools
+import Backport
 import ComposableArchitecture
 import Resources
 import SwiftUI
@@ -133,7 +134,7 @@ struct GalleryInfoView: View {
             .accessibilityLabel(info.title)
             .accessibilityValue(info.accessibilityValue ?? valueText(for: info))
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .backportScrollEdgeEffectStyle(.soft, for: .top)
         .toast($store.scope(\.$toast, action: \.toast))
         .navigationTitle(.metadataGalleryInfo)
     }

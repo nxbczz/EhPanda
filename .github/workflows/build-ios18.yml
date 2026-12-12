@@ -12,9 +12,9 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 150
     env:
-      ARCHIVE_PATH: ${{ github.workspace }}/../build/EhPanda.xcarchive
-      PAYLOAD_PATH: ${{ github.workspace }}/../build/Payload
-      LOG_PATH: ${{ github.workspace }}/../build/logs
+      ARCHIVE_PATH: /tmp/action-builds/EhPanda.xcarchive
+      PAYLOAD_PATH: /tmp/action-builds/Payload
+      LOG_PATH: /tmp/action-builds/logs
     steps:
       - uses: actions/checkout@v5
       - name: Select Xcode
@@ -66,9 +66,9 @@ jobs:
           mv "$ARCHIVE_PATH/Products/Applications/EhPanda.app" "$PAYLOAD_PATH/EhPanda.app"
           sh ./actions-tool/thin-payload.sh "$PAYLOAD_PATH/EhPanda.app"
           echo "MinimumOSVersion: $(plutil -extract MinimumOSVersion raw -o - "$PAYLOAD_PATH/EhPanda.app/Info.plist")"
-          bash ./actions-tool/package-channel.sh "$PAYLOAD_PATH/EhPanda.app" altstore "$PAYLOAD_PATH/../EhPanda-iOS18.ipa"
+          bash ./actions-tool/package-channel.sh "$PAYLOAD_PATH/EhPanda.app" altstore "/tmp/action-builds/EhPanda-iOS18.ipa"
       - name: Upload IPA
         uses: actions/upload-artifact@v5
         with:
           name: EhPanda-iOS18-ipa
-          path: ${{ env.PAYLOAD_PATH }}/../EhPanda-iOS18.ipa
+          path: /tmp/action-builds/EhPanda-iOS18.ipa

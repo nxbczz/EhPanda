@@ -1,4 +1,5 @@
 import AppComponents
+import Backport
 import ComposableArchitecture
 import Foundation
 import SwiftUI
@@ -86,8 +87,8 @@ struct FirstLaunchPage<Content: View, Bottom: View>: View {
             .column()
         }
         .accessibilityIdentifier(identifier)
-        .scrollEdgeEffectStyle(.soft, for: [.top, .bottom])
-        .safeAreaBar(edge: .bottom) {
+        .backportScrollEdgeEffectStyle(.soft, for: [.top, .bottom])
+        .backportSafeAreaBar(edge: .bottom) {
             bottom
                 .padding(.top, 8)
                 .padding(.bottom, 16)

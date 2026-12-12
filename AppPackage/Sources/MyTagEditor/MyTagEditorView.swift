@@ -1,5 +1,6 @@
 import AppComponents
 import AppModels
+import Backport
 public import ComposableArchitecture
 import Resources
 public import SwiftUI
@@ -29,12 +30,12 @@ public struct MyTagEditorView: View {
                     removeSection
                 }
             }
-            .scrollEdgeEffectStyle(.soft, for: .top)
+            .backportScrollEdgeEffectStyle(.soft, for: .top)
             .navigationTitle(store.isAdding ? .RLocalizable.myTagsAddTag : .myTagsEditTag)
             .toolbarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .close) {
+                    BackportRoleButton(role: .close) {
                         store.send(.closeTapped)
                     }
                 }
@@ -42,7 +43,7 @@ public struct MyTagEditorView: View {
                     if store.running == .confirm {
                         ProgressView()
                     } else {
-                        Button(role: .confirm) {
+                        BackportRoleButton(role: .confirm) {
                             store.send(.confirmTapped)
                         }
                         .disabled(!store.canConfirm)

@@ -1,6 +1,7 @@
 import AppComponents
 import AppModels
 import AppTools
+import Backport
 import Resources
 import Sharing
 import SwiftUI
@@ -38,7 +39,7 @@ struct DownloadSettingView: View {
                 Text(.networkDescription)
             }
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .backportScrollEdgeEffectStyle(.soft, for: .top)
         .navigationTitle(.title)
     }
 }

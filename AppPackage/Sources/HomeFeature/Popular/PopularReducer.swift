@@ -1,6 +1,7 @@
 import AnalyticsClient
 public import AppModels
 import AppTools
+import Backport
 public import ComposableArchitecture
 public import DetailFeature
 public import FiltersFeature
@@ -103,7 +104,7 @@ public struct PopularReducer: Sendable {
                 let filter = state.globalFilter
                 let host = state.setting.galleryHost
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await galleryClient.fetchPopularGalleries(host, filter)
                     }
                     await send(.fetchGalleriesDone(result))

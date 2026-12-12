@@ -1,4 +1,5 @@
 import AppComponents
+import Backport
 import ComposableArchitecture
 import SwiftUI
 
@@ -43,16 +44,16 @@ struct PostCommentView: View {
         NavigationStack {
             TextEditor(text: $content)
                 .frame(maxHeight: .infinity, alignment: .top)
-                .scrollEdgeEffectStyle(.soft, for: .top)
+                .backportScrollEdgeEffectStyle(.soft, for: .top)
                 .focused($isTextEditorFocused)
                 .accessibilityLabel(.accessibilityComment)
                 .padding()
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button(role: .close, action: cancelAction)
+                        BackportRoleButton(role: .close, action: cancelAction)
                     }
                     ToolbarItem(placement: .confirmationAction) {
-                        Button(role: .confirm, action: postAction)
+                        BackportRoleButton(role: .confirm, action: postAction)
                             .disabled(content.isEmpty)
                     }
                 }

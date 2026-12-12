@@ -470,7 +470,7 @@ private final class BackgroundPageDownloadDelegate: NSObject, URLSessionDownload
     func urlSession(
         _: URLSession,
         task: URLSessionTask,
-        didCompleteWithError error: any Error?
+        didCompleteWithError error: (any Error)?
     ) {
         guard let error else { return }
         complete(taskIdentifier: task.taskIdentifier, error: error)

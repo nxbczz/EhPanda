@@ -2,6 +2,7 @@ public import AppComponents
 import AppModels
 import AppTools
 import AutomationIdentifiers
+import Backport
 public import ComposableArchitecture
 import DetailFeature
 import GalleryListComponents
@@ -38,7 +39,7 @@ public struct DownloadsView: View {
             action: \.path
         ) {
             downloadsList
-                .scrollEdgeEffectStyle(.soft, for: .top)
+                .backportScrollEdgeEffectStyle(.soft, for: .top)
                 .overlay {
                     emptyStateView
                         .padding(.horizontal, 24)
@@ -135,7 +136,7 @@ private extension DownloadsView {
                 }
                 .scrollTargetLayout()
                 .padding(.horizontal)
-                .scrollEdgeEffectStyle(.soft, for: .top)
+                .backportScrollEdgeEffectStyle(.soft, for: .top)
             }
             .scrollPosition(id: $store.visibleGalleryID, anchor: .top)
         }
@@ -179,7 +180,7 @@ private extension DownloadsView {
                     store.keyword = ""
                     store.folderFilter = .all
                 }
-                .buttonStyle(.glass(.regular.tint(.init(.systemGray5))))
+                .backportGlassButtonStyle(.regular.tint(.init(.systemGray5)))
                 .interactiveHover(.highlight, in: .capsule)
                 .padding()
             }

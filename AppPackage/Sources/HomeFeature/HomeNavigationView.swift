@@ -1,6 +1,7 @@
 import AppComponents
 import AppModels
 import AppTools
+import Backport
 import ComposableArchitecture
 import DetailFeature
 import Resources
@@ -85,7 +86,7 @@ struct HomePrimaryNavigationView: View {
                 galleryDestination(store)
             }
         }
-        .scrollEdgeEffectStyle(tabBarPlacement == .bottomBar ? .soft : .automatic, for: .bottom)
+        .backportScrollEdgeEffectStyle(tabBarPlacement == .bottomBar ? .soft : .automatic, for: .bottom)
     }
 
 }
@@ -107,7 +108,7 @@ struct HomeToplistsNavigationView: View {
                 }
                 .refreshable { await store.send(.fetchAllToplistsGalleries).finish() }
         }
-        .scrollEdgeEffectStyle(tabBarPlacement == .bottomBar ? .soft : .automatic, for: .bottom)
+        .backportScrollEdgeEffectStyle(tabBarPlacement == .bottomBar ? .soft : .automatic, for: .bottom)
     }
 }
 

@@ -1,5 +1,6 @@
 public import AppComponents
 public import AppModels
+import Backport
 public import ComposableArchitecture
 import Foundation
 import MyTagsClient
@@ -210,7 +211,7 @@ public struct MyTagEditorReducer: Sendable {
                 let host = state.setting.galleryHost
                 return .run { send in
                     try await clock.sleep(for: .milliseconds(200))
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await myTagsClient.suggestTags(host, query)
                     }
                     await send(.suggestDone(result))
@@ -254,7 +255,7 @@ public struct MyTagEditorReducer: Sendable {
                     return .merge(
                         .cancel(id: CancelID.suggestions),
                         .run { send in
-                            let result = await Result.Swift::init { () async throws(AppError) in
+                            let result = await Result.backportCatching { () async throws(AppError) in
                                 try await myTagsClient.addTag(host, draft, tagSetID)
                             }
                             await send(.addDone(result))
@@ -264,7 +265,7 @@ public struct MyTagEditorReducer: Sendable {
                 case .edit(let tag, let apiuid, let apikey):
                     let edited = state.edited(tag)
                     return .run { send in
-                        let result = await Result.Swift::init { () async throws(AppError) in
+                        let result = await Result.backportCatching { () async throws(AppError) in
                             try await myTagsClient.updateTag(host, apiuid, apikey, edited)
                         }
                         await send(.updateDone(edited, result))
@@ -303,7 +304,7 @@ public struct MyTagEditorReducer: Sendable {
                 let host = state.setting.galleryHost
                 let tagSetID = state.tagSetID
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await myTagsClient.removeTags(host, [tag.id], tagSetID)
                     }
                     await send(.removeDone(result))

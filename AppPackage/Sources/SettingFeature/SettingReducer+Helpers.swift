@@ -1,5 +1,6 @@
 import AppModels
 import AppTools
+import Backport
 import ComposableArchitecture
 import CookieClient
 import DFClient
@@ -76,7 +77,7 @@ extension SettingReducer {
               state.setting.showNewDawnGreeting
         else { return .none }
         let requestEffect = Effect.run { send in
-            let result = await Result.Swift::init { () async throws(AppError) in
+            let result = await Result.backportCatching { () async throws(AppError) in
                 try await GreetingRequest().response()
             }
             await send(Action.fetchGreetingDone(result))

@@ -1,4 +1,5 @@
 import AppModels
+import Backport
 import NetworkingFeature
 import Resources
 import SFSafeSymbols
@@ -99,7 +100,7 @@ enum CommentVoteRequest {
     static func response(
         for request: VoteGalleryCommentRequest
     ) async -> Result<GalleryCommentVoteResponse, AppError> {
-        await Result.Swift::init { () async throws(AppError) in
+        await Result.backportCatching { () async throws(AppError) in
             try await request.response()
         }
     }

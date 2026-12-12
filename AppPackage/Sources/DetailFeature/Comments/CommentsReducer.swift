@@ -2,6 +2,7 @@ public import AppComponents
 import ApplicationClient
 public import AppModels
 import AppTools
+import Backport
 public import ComposableArchitecture
 import CookieClient
 public import Foundation
@@ -239,7 +240,7 @@ public struct CommentsReducer: Sendable {
                 guard !state.commentContent.isEmpty else { return .none }
                 if let commentID = commentID {
                     return .run { [commentContent = state.commentContent] send in
-                        let result = await Result.Swift::init { () async throws(AppError) in
+                        let result = await Result.backportCatching { () async throws(AppError) in
                             try await EditGalleryCommentRequest(
                                 commentID: commentID,
                                 content: commentContent,
@@ -252,7 +253,7 @@ public struct CommentsReducer: Sendable {
                     .cancellable(id: CancelID.postComment)
                 } else {
                     return .run { [commentContent = state.commentContent] send in
-                        let result = await Result.Swift::init { () async throws(AppError) in
+                        let result = await Result.backportCatching { () async throws(AppError) in
                             try await CommentGalleryRequest(
                                 content: commentContent,
                                 galleryURL: galleryURL
@@ -275,7 +276,7 @@ public struct CommentsReducer: Sendable {
                 }
                 state.toast = .loading()
                 return .run { [host = state.setting.galleryHost, token = state.token, apiKey = state.apiKey] send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await EditableGalleryCommentRequest(
                             host: host, apiuid: apiuid, apikey: apiKey, gid: gid, token: token,
                             commentID: commentIDValue
@@ -340,7 +341,7 @@ public struct CommentsReducer: Sendable {
             case .fetchGallery(let url, let isGalleryImageURL):
                 state.toast = .loading()
                 return .run {  send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await GalleryReverseRequest(
                             url: url,
                             isGalleryImageURL: isGalleryImageURL

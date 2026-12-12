@@ -1,5 +1,6 @@
 import AppComponents
 import AppModels
+import Backport
 import ComposableArchitecture
 import Resources
 import SFSafeSymbols
@@ -50,7 +51,7 @@ struct BlockedUsersView: View {
         // same colour when the last name goes (C-12 switches in place).
         .scrollContentBackground(.hidden)
         .background(Color(uiColor: .systemGroupedBackground))
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .backportScrollEdgeEffectStyle(.soft, for: .top)
         .navigationTitle(.RLocalizable.blockedUsers)
     }
 

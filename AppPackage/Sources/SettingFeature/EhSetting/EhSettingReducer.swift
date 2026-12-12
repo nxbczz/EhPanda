@@ -3,6 +3,7 @@ import AppComponents
 import ApplicationClient
 public import AppModels
 import AppTools
+import Backport
 public import ComposableArchitecture
 import CookieClient
 import EhSettingClient
@@ -127,7 +128,7 @@ public struct EhSettingReducer: Sendable {
                 state.loadingState = .loading
                 let host = state.setting.galleryHost
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await ehSettingClient.fetchSettings(host)
                     }
                     await send(.fetchEhSettingDone(result))
@@ -166,7 +167,7 @@ public struct EhSettingReducer: Sendable {
                 case .failure:
                     let host = state.setting.galleryHost
                     return .run { send in
-                        let result = await Result.Swift::init { () async throws(AppError) in
+                        let result = await Result.backportCatching { () async throws(AppError) in
                             try await ehSettingClient.fetchSettings(host)
                         }
                         await send(.refetchDone(option: option, revision: revision, result: result))
@@ -202,7 +203,7 @@ public struct EhSettingReducer: Sendable {
         state.latestRevision += 1
         let revision = state.latestRevision
         return .run { send in
-            let result = await Result.Swift::init { () async throws(AppError) in
+            let result = await Result.backportCatching { () async throws(AppError) in
                 try await request()
             }
             await send(.updateDone(option: option, revision: revision, result: result))

@@ -1,4 +1,5 @@
 public import AppModels
+import Backport
 public import ComposableArchitecture
 
 @Reducer
@@ -30,7 +31,7 @@ public struct AboutReducer: Sendable {
                 }
                 state.codeContributorsLoadingState = .loading
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await codeContributorsClient.fetch()
                     }
                     await send(.fetchCodeContributorsDone(result))

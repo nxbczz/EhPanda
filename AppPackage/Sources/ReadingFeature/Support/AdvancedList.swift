@@ -1,3 +1,4 @@
+import Backport
 import SwiftUI
 
 struct AdvancedList<Element, PageView, G>: View
@@ -104,7 +105,7 @@ where PageView: View, G: Gesture {
             .coordinateSpace(.advancedListContent)
         }
         .scrollIndicators(.hidden)
-        .scrollEdgeEffectStyle(.soft, for: [.top, .bottom])
+        .backportScrollEdgeEffectStyle(.soft, for: [.top, .bottom])
         .scrollPosition($position, anchor: .center)
         .onScrollPhaseChange { _, newValue in
             scrollPhase = newValue

@@ -1,6 +1,7 @@
 import AppComponents
 import AppModels
 import AppTools
+import Backport
 import ComposableArchitecture
 import OSLog
 import Resources
@@ -37,7 +38,7 @@ struct AppActivityLogsView: View {
                     $0.visible(store.loadingState != .loading && store.displayedLogs.isEmpty)
                 }
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .backportScrollEdgeEffectStyle(.soft, for: .top)
         .searchable(text: $keyword, placement: .navigationBarDrawer)
         .onSubmit(of: .search) {
             store.send(.queryLogs(keyword))
@@ -160,12 +161,12 @@ private struct RunPickerSheet: View {
                     }
                 }
             }
-            .scrollEdgeEffectStyle(.soft, for: .top)
+            .backportScrollEdgeEffectStyle(.soft, for: .top)
             .navigationTitle(.appActivityLogsViewRuns)
             .toolbarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .cancel, action: dismissAction)
+                    BackportRoleButton(role: .cancel, action: dismissAction)
                 }
             }
         }

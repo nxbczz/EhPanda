@@ -1,6 +1,7 @@
 import AppComponents
 import AppModels
 import AppTools
+import Backport
 import Kingfisher
 import Resources
 import SwiftUI
@@ -28,7 +29,7 @@ struct TagDetailView: View {
                 }
             }
             .scrollIndicators(.hidden)
-            .scrollEdgeEffectStyle(.soft, for: .top)
+            .backportScrollEdgeEffectStyle(.soft, for: .top)
             .navigationTitle(detail.title.emojisRipped)
         }
     }

@@ -1,5 +1,6 @@
 import AppModels
 import AppTools
+import Backport
 public import ComposableArchitecture
 import Resources
 import Sharing
@@ -104,7 +105,7 @@ public struct ReadingSettingView: View {
                 )
             }
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .backportScrollEdgeEffectStyle(.soft, for: .top)
         .navigationTitle(.reading)
     }
 }

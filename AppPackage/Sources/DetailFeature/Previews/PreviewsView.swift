@@ -1,6 +1,7 @@
 import AppComponents
 import AppModels
 import AppTools
+import Backport
 import ComposableArchitecture
 import ReadingFeature
 import Resources
@@ -72,7 +73,7 @@ struct PreviewsView: View {
                 store.send(.fetchPreviewURLs(page))
             }
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .backportScrollEdgeEffectStyle(.soft, for: .top)
         .navigationTitle(.previews)
     }
 }

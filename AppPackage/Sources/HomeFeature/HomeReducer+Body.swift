@@ -1,5 +1,6 @@
 import AnalyticsClient
 import AppModels
+import Backport
 import ComposableArchitecture
 import DetailFeature
 import DeviceClient
@@ -216,7 +217,7 @@ extension HomeReducer {
                 let filter = state.globalFilter
                 let host = state.setting.galleryHost
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await homeClient.fetchPopularGalleries(host, filter)
                     }
                     await send(.fetchPopularGalleriesDone(result))
@@ -243,7 +244,7 @@ extension HomeReducer {
                 let filter = state.globalFilter
                 let host = state.setting.galleryHost
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await homeClient.fetchFrontPageGalleries(host, filter)
                     }
                     await send(.fetchFrontPageGalleriesDone(result))
@@ -269,7 +270,7 @@ extension HomeReducer {
                 state.toplistsLoadingState[catIndex] = .loading
                 let host = state.setting.galleryHost
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await homeClient.fetchToplistsGalleries(host, catIndex, pageNum)
                     }
                     await send(.fetchToplistsGalleriesDone(index: catIndex, result: result))

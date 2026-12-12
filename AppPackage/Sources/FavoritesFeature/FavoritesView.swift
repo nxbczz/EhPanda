@@ -2,6 +2,7 @@ public import AppComponents
 import AppModels
 import AppTools
 import AutomationIdentifiers
+import Backport
 public import ComposableArchitecture
 import CookieClient
 import DateSeekFeature
@@ -109,7 +110,7 @@ public struct FavoritesView: View {
         } else {
             NotLoginView(action: { store.send(.onNotLoginViewButtonTapped) })
                 .transition(.opacity)
-                .scrollEdgeEffectStyle(.soft, for: .top)
+                .backportScrollEdgeEffectStyle(.soft, for: .top)
         }
     }
 

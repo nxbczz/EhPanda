@@ -1,6 +1,7 @@
 import AnalyticsClient
 public import AppModels
 import AppTools
+import Backport
 public import ComposableArchitecture
 import CookieClient
 public import DateSeekFeature
@@ -238,7 +239,7 @@ public struct FavoritesReducer: Sendable {
                 }
                 let host = state.setting.galleryHost
                 return .run { [index = state.favoritesIndex, keyword = state.keyword] send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await galleryClient.fetchFavoritesGalleries(host, index, keyword, sortOrder)
                     }
                     await send(.fetchGalleriesDone(index: index, keyword: keyword, result: result))
@@ -282,7 +283,7 @@ public struct FavoritesReducer: Sendable {
                 state.rawFooterLoadingState[state.favoritesIndex] = .loading
                 let host = state.setting.galleryHost
                 return .run { [index = state.favoritesIndex, keyword = state.keyword] send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await galleryClient.fetchMoreFavoritesGalleries(host, index, cursor, keyword)
                     }
                     await send(.fetchMoreGalleriesDone(index: index, result: result))
@@ -331,7 +332,7 @@ public struct FavoritesReducer: Sendable {
                 state.rawPageNumber[state.favoritesIndex]?.resetPages()
                 let host = state.setting.galleryHost
                 return .run { [index = state.favoritesIndex] send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await galleryClient.fetchDateSeekGalleries(host, url)
                     }
                     await send(.performDateSeekDone(index: index, result: result))

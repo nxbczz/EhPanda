@@ -1,6 +1,7 @@
 import AppComponents
 import AppModels
 import AppTools
+import Backport
 import ComposableArchitecture
 import CookieClient
 import Resources
@@ -144,7 +145,7 @@ struct HeaderSection: View {
                         .contentShape(.circle)
                         .accessibilityHidden(true)
                 }
-                .buttonStyle(.glass(.regular.interactive()))
+                .backportGlassButtonStyle(.regular.interactive())
                 .buttonBorderShape(.circle)
                 .interactiveHover(.highlight, in: .circle)
                 .overlay {
@@ -188,7 +189,7 @@ struct HeaderSection: View {
                 } label: {
                     downloadIconLabel
                 }
-                .buttonStyle(.glass(.regular.interactive()))
+                .backportGlassButtonStyle(.regular.interactive())
                 .buttonBorderShape(.circle)
                 .interactiveHover(.highlight, in: .circle)
                 .animation(downloadPreparationAnimation, value: showsMetadataPreparation)
@@ -196,7 +197,7 @@ struct HeaderSection: View {
                 Button(action: downloadAction) {
                     downloadIconLabel
                 }
-                .buttonStyle(.glass(.regular.interactive()))
+                .backportGlassButtonStyle(.regular.interactive())
                 .buttonBorderShape(.circle)
                 .interactiveHover(.highlight, in: .circle)
             }
@@ -257,7 +258,7 @@ struct HeaderSection: View {
                 $0.visible(galleryDetail.isFavorited)
             }
         }
-        .buttonStyle(.glass(.regular.interactive()))
+        .backportGlassButtonStyle(.regular.interactive())
         .buttonBorderShape(.circle)
         .tint(.accentColor)
         .disabled(!didLogin)
@@ -270,7 +271,7 @@ struct HeaderSection: View {
                 .foregroundStyle(.white)
                 .frame(width: actionIconButtonSize, height: actionIconButtonSize)
         }
-        .buttonStyle(.glassProminent)
+        .backportGlassProminentButtonStyle()
         .buttonBorderShape(.circle)
         .interactiveHover(.highlight, in: .circle)
         .overlay {

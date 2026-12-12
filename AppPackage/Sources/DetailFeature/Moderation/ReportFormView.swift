@@ -2,6 +2,7 @@ import AppComponents
 import AppModels
 import AppTools
 import AutomationIdentifiers
+import Backport
 import ComposableArchitecture
 import Resources
 import SFSafeSymbols
@@ -40,7 +41,7 @@ struct ReportFormView: View {
                 }
                 .navigationTitle(store.phase == .sent ? Text(verbatim: "") : Text(.commentReport(store.site)))
                 .toolbarTitleDisplayMode(.inline)
-                .safeAreaBar(edge: .bottom) {
+                .backportSafeAreaBar(edge: .bottom) {
                     primaryButton
                         .padding(.horizontal, 16)
                         .padding(.top, 8)
@@ -111,7 +112,7 @@ struct ReportFormView: View {
                     .containerRelativeFrame(.vertical) { length, _ in length }
             }
             .scrollBounceBehavior(.basedOnSize)
-            .scrollEdgeEffectStyle(.soft, for: [.top, .bottom])
+            .backportScrollEdgeEffectStyle(.soft, for: [.top, .bottom])
         }
     }
 
@@ -174,7 +175,7 @@ struct ReportFormView: View {
         }
         .formStyle(.grouped)
         .disabled(store.phase == .sending)
-        .scrollEdgeEffectStyle(.soft, for: [.top, .bottom])
+        .backportScrollEdgeEffectStyle(.soft, for: [.top, .bottom])
         .animation(reduceMotion ? nil : .default, value: store.reason != nil)
         .animation(reduceMotion ? nil : .default, value: store.emailInvalid)
         .onChange(of: store.emailInvalid) { _, isInvalid in
@@ -306,7 +307,7 @@ private struct ReportPrimaryButton: View {
                 // The labels swap in place so the bar never jumps (C-13).
                 .transaction { $0.animation = nil }
         }
-        .buttonStyle(.glassProminent)
+        .backportGlassProminentButtonStyle()
         .interactiveHover(.highlight, in: .capsule)
         .controlSize(.large)
         .tint(.accentColor)
@@ -383,7 +384,7 @@ private struct ReportCloseToolbar: ToolbarContent {
 
     private var closeItem: some ToolbarContent {
         ToolbarItem(placement: .topBarLeading) {
-            Button(role: .close, action: action)
+            BackportRoleButton(role: .close, action: action)
                 .disabled(isDisabled)
         }
     }

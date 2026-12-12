@@ -1,6 +1,7 @@
 import ApplicationClient
 import AppModels
 import AppTools
+import Backport
 import ComposableArchitecture
 import CookieClient
 import DetailFeature
@@ -139,7 +140,7 @@ extension SettingReducer {
             case .fetchIgneous:
                 guard cookieClient.didLogin else { return .none }
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await IgneousRequest().response()
                     }
                     await send(.fetchIgneousDone(result))
@@ -164,7 +165,7 @@ extension SettingReducer {
                     .getCookie(state.setting.galleryHost.url, Defaults.Cookie.ipbMemberId).rawValue
                 if !uid.isEmpty {
                     return .run { send in
-                        let result = await Result.Swift::init { () async throws(AppError) in
+                        let result = await Result.backportCatching { () async throws(AppError) in
                             try await UserInfoRequest(uid: uid).response()
                         }
                         await send(.fetchUserInfoDone(result))
@@ -238,7 +239,7 @@ extension SettingReducer {
                 guard cookieClient.didLogin else { return .none }
                 let host = state.setting.galleryHost
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await VerifyEhProfileRequest(host: host).response()
                     }
                     await send(.fetchEhProfileIndexDone(host: host, result: result))
@@ -251,7 +252,7 @@ extension SettingReducer {
                 guard cookieClient.didLogin else { return .none }
                 let host = state.setting.galleryHost
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await FavoriteCategoriesRequest(host: host).response()
                     }
                     await send(.fetchFavoriteCategoriesDone(result))
@@ -267,7 +268,7 @@ extension SettingReducer {
                 guard cookieClient.didLogin else { return .none }
                 let host = state.setting.galleryHost
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await myTagsClient.fetchMyTags(host)
                     }
                     await send(.fetchMyTagsDone(result))

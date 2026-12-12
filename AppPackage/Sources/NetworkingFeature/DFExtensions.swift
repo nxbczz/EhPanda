@@ -134,7 +134,7 @@ extension URLRequest {
             } else if readSize == 0 {
                 logger.debug("HTTPBodyStream read EOF.")
             } else {
-                if let error = stream.streamError as any Error? {
+                if let error = stream.streamError as (any Error)? {
                     logger.error("HTTPBodyStream read Error: \(error, privacy: .public)")
                 }
             }

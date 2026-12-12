@@ -1,5 +1,6 @@
 import AppComponents
 import AppModels
+import Backport
 import ComposableArchitecture
 import MyTagEditor
 import MyTagsClient
@@ -28,7 +29,7 @@ extension DetailReducer {
                 guard let tagSetID = state.user.myTags?.selectedTagSet?.id else { return .none }
                 let host = state.setting.galleryHost
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await myTagsClient.removeTags(host, [tagID], tagSetID)
                     }
                     await send(.removeTagFromMyTagsDone(result))

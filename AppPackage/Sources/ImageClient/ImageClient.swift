@@ -1,6 +1,7 @@
 import AnimatedImageFeature
 import AppModels
 public import AppTools
+import Backport
 import ComposableArchitecture
 public import Dependencies
 public import Photos
@@ -70,7 +71,7 @@ extension ImageClient {
     // Exports read the same owned bytes the reader display caches, so save/share/copy
     // route by image content (DES-1) instead of the request URL's extension.
     public func fetchImageAsset(url: URL) async -> Result<ImageAsset, any Error> {
-        await Result.Swift::init {
+        await Result.backportCatching {
             let data = try await Self.readerImageData(
                 url: url, dataCache: dataCache, urlSession: urlSession
             )

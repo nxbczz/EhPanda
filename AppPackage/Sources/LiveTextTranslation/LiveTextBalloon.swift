@@ -443,6 +443,7 @@ struct LiveTextBalloonFinder {
         lineHeight: Double,
         among others: [LiveTextOrientedRect]
     ) -> LiveTextBalloon? {
+        let bitmap = bitmap
         let pixels = LiveTextPixelBox(covering: lettering, in: bitmap).pixels(in: lettering, of: bitmap)
         guard let paper = Self.median(of: pixels.map({ bitmap[pixel: $0] })) else {
             return nil
@@ -465,7 +466,6 @@ struct LiveTextBalloonFinder {
         else {
             return nil
         }
-        let bitmap = bitmap
         let rivals = others.filter { other in
             let center = other.center.applying(bitmap.pageToBitmap)
             let column = Int(center.x.rounded(.down))

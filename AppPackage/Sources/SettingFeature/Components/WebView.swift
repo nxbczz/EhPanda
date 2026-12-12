@@ -1,5 +1,6 @@
 import AppModels
 import AppTools
+import Backport
 import OSLogExt
 import SwiftUI
 import WebKit
@@ -70,13 +71,13 @@ final class EmbeddedWebviewController: UIViewController {
     init(coordinator: WebView.Coordinator) {
         delegate = coordinator
         webview = WKWebView()
-        webview.scrollView.topEdgeEffect.style = .soft
+        webview.scrollView.backportUseSoftTopEdgeEffect()
         super.init(nibName: nil, bundle: nil)
     }
 
     required init?(coder: NSCoder) {
         webview = WKWebView()
-        webview.scrollView.topEdgeEffect.style = .soft
+        webview.scrollView.backportUseSoftTopEdgeEffect()
         super.init(coder: coder)
     }
 

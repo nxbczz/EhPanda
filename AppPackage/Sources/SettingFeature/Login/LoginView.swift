@@ -1,6 +1,7 @@
 import AppComponents
 import AppModels
 import AppTools
+import Backport
 import ComposableArchitecture
 import Resources
 import SFSafeSymbols
@@ -41,7 +42,7 @@ struct LoginView: View {
     // MARK: LoginView
     var body: some View {
         formLayer
-            .scrollEdgeEffectStyle(.soft, for: .top)
+            .backportScrollEdgeEffectStyle(.soft, for: .top)
             .background {
                 Group {
                     WaveForm(color: Color(uiColor: .systemGray2).opacity(0.2), amplify: 100, isReversed: true)
@@ -61,7 +62,7 @@ struct LoginView: View {
                     store.send(.loginDone(.success(nil)))
                 }
                 .ignoresSafeArea(edges: .bottom)
-                .scrollEdgeEffectStyle(.soft, for: .top)
+                .backportScrollEdgeEffectStyle(.soft, for: .top)
                 .privacyMask()
             }
             // The Cloudflare wall. It carries no explanatory chrome on purpose: an auto-passing
@@ -73,7 +74,7 @@ struct LoginView: View {
                     ChallengeWebView(url: url.wrappedValue) { clearance in
                         store.send(.challengeClearanceCaptured(clearance))
                     }
-                    .scrollEdgeEffectStyle(.soft, for: .top)
+                    .backportScrollEdgeEffectStyle(.soft, for: .top)
                     // The page runs top to bottom under a background-less bar, so the cancel control
                     // floats on its own glass over the challenge instead of sitting on an opaque strip.
                     // Cloudflare's interstitial is vertically centred with generous padding, so nothing
@@ -127,7 +128,7 @@ struct LoginView: View {
             ScrollView(.vertical) {
                 form
             }
-            .scrollEdgeEffectStyle(.soft, for: .top)
+            .backportScrollEdgeEffectStyle(.soft, for: .top)
             // The 30 pt the button already puts between itself and the fields, so a scrolled form
             // opens and closes on the same rhythm it keeps inside.
             .contentMargins(.vertical, 30, for: .scrollContent)
@@ -170,7 +171,7 @@ struct LoginView: View {
             }
             .font(.title)
             .foregroundStyle(store.loginButtonColor)
-            .glassEffect(.regular.tint(.init(.systemGray6)).interactive(), in: .circle)
+            .backportGlassEffect(.regular.tint(.init(.systemGray6)).interactive(), in: .circle)
             .clipShape(.circle)
             .interactiveHover(.highlight, in: .circle)
             .disabled(store.loginButtonDisabled)
@@ -232,7 +233,7 @@ private struct LoginTextField: View {
             .autocorrectionDisabled(true)
             .keyboardType(isPassword ? .asciiCapable : .default)
             .padding(10)
-            .glassEffect(.regular.tint(Color(uiColor: .systemGray6)), in: .rect(cornerRadius: 8))
+            .backportGlassEffect(.regular.tint(Color(uiColor: .systemGray6)), in: .rect(cornerRadius: 8))
         }
     }
 }

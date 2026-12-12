@@ -22,7 +22,7 @@ extension Parser {
 
     // swiftlint:disable:next cyclomatic_complexity function_body_length
     public static func parseEhSetting(doc: any HTMLDocument) throws -> EhSetting {
-        var tmpForm: any XMLElement?
+        var tmpForm: (any XMLElement)?
         for link in doc.xpath("//form [@method='post']")
         where link["id"] == nil {
             tmpForm = link

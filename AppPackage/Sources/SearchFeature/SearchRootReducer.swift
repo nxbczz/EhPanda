@@ -1,6 +1,7 @@
 import AnalyticsClient
 public import AppModels
 import AppTools
+import Backport
 public import ComposableArchitecture
 import DetailFeature
 public import FiltersFeature
@@ -249,7 +250,7 @@ public struct SearchRootReducer: Sendable {
                 guard pairs.map(\.gid) != state.historyGalleries.map(\.gid) else { return .none }
                 let host = state.setting.galleryHost
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await galleryClient.fetchGalleriesMetadata(host, pairs)
                     }
                     await send(.fetchHistoryGalleriesDone(result))

@@ -2,6 +2,7 @@ import AppComponents
 import AppModels
 import AppTools
 import AutomationIdentifiers
+import Backport
 import Kingfisher
 import Resources
 import SFSafeSymbols
@@ -706,6 +707,6 @@ struct MiscGridItem: View {
                 .offset(x: 20, y: 20)
         }
         .padding(30)
-        .glassEffect(.clear.tint(.init(.systemGray6)), in: .rect(cornerRadius: 15))
+        .backportGlassEffect(.clear.tint(.init(.systemGray6)), in: .rect(cornerRadius: 15))
     }
 }

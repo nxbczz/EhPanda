@@ -1,6 +1,7 @@
 public import AppModels
 import AppTools
 import AutomationIdentifiers
+import Backport
 import ComposableArchitecture
 import DeviceClient
 import Resources
@@ -79,11 +80,11 @@ public struct ErrorInfoView: View {
                 }
             }
             .accessibilityIdentifier(AccessibilityIdentifiers.errorInfoView)
-            .scrollEdgeEffectStyle(.soft, for: .top)
+            .backportScrollEdgeEffectStyle(.soft, for: .top)
             .navigationTitle(.error)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .close, action: dismiss.callAsFunction)
+                    BackportRoleButton(role: .close, action: dismiss.callAsFunction)
                 }
             }
         }

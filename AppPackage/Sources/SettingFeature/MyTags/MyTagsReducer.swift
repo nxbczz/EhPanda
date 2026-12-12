@@ -1,6 +1,7 @@
 public import AppComponents
 public import AppModels
 import AppTools
+import Backport
 public import ComposableArchitecture
 import CookieClient
 public import Foundation
@@ -310,7 +311,7 @@ public struct MyTagsReducer: Sendable {
                     state.loadingState = .loading
                     let host = state.setting.galleryHost
                     return .run { send in
-                        let result = await Result.Swift::init { () async throws(AppError) in
+                        let result = await Result.backportCatching { () async throws(AppError) in
                             try await myTagsClient.fetchMyTags(host)
                         }
                         await send(.fetchMyTagsDone(result))
@@ -390,7 +391,7 @@ public struct MyTagsReducer: Sendable {
                     guard let tagSetID = state.selectedTagSet?.id else { return .none }
                     let host = state.setting.galleryHost
                     return .run { send in
-                        let result = await Result.Swift::init { () async throws(AppError) in
+                        let result = await Result.backportCatching { () async throws(AppError) in
                             try await myTagsClient.removeTags(host, [tag.id], tagSetID)
                         }
                         // The row leaves with the list's animation.
@@ -446,7 +447,7 @@ public struct MyTagsReducer: Sendable {
                     let knownTagSetIDs = state.user.myTags?.tagSets.map(\.id) ?? []
                     let host = state.setting.galleryHost
                     return .run { send in
-                        let result = await Result.Swift::init { () async throws(AppError) in
+                        let result = await Result.backportCatching { () async throws(AppError) in
                             try await myTagsClient.createTagSet(host, name, shownTagSet)
                         }
                         await send(.createTagSetDone(knownTagSetIDs: knownTagSetIDs, result: result))
@@ -525,7 +526,7 @@ public struct MyTagsReducer: Sendable {
                     state.$user.withLock({ $0.myTags = $0.myTags?.renaming(tagSetID, to: name) })
                     let host = state.setting.galleryHost
                     return .run { send in
-                        let result = await Result.Swift::init { () async throws(AppError) in
+                        let result = await Result.backportCatching { () async throws(AppError) in
                             try await myTagsClient.renameTagSet(host, name, tagSet)
                         }
                         await send(
@@ -591,7 +592,7 @@ public struct MyTagsReducer: Sendable {
                     state.isChangingTagSets = true
                     let host = state.setting.galleryHost
                     return .run { send in
-                        let result = await Result.Swift::init { () async throws(AppError) in
+                        let result = await Result.backportCatching { () async throws(AppError) in
                             try await myTagsClient.deleteTagSet(host, tagSet)
                         }
                         await send(.deleteTagSetDone(tagSetID: tagSetID, result: result))
@@ -669,7 +670,7 @@ public struct MyTagsReducer: Sendable {
     /// `selectedTagSetID` still names the first set.
     private func fetchTagSet(_ tagSetID: Int, host: GalleryHost) -> Effect<Action> {
         .run { send in
-            let result = await Result.Swift::init { () async throws(AppError) in
+            let result = await Result.backportCatching { () async throws(AppError) in
                 try await myTagsClient.fetchTagSet(host, tagSetID)
             }
             await send(.fetchTagSetDone(result))
@@ -706,7 +707,7 @@ public struct MyTagsReducer: Sendable {
             if waits {
                 try await clock.sleep(for: .seconds(1))
             }
-            let result = await Result.Swift::init { () async throws(AppError) in
+            let result = await Result.backportCatching { () async throws(AppError) in
                 try await myTagsClient.updateTagSet(host, tagSet.id, tagSet.isEnabled, tagSet.color)
             }
             await send(.updateTagSetDone(source, result))

@@ -2,6 +2,7 @@ import AnalyticsClient
 public import AppComponents
 public import AppModels
 import AppTools
+import Backport
 public import ComposableArchitecture
 public import DetailFeature
 import GalleryClient
@@ -160,7 +161,7 @@ public struct ToplistsReducer: Sendable {
                 }
                 let host = state.setting.galleryHost
                 return .run { [type = state.type] send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await galleryClient.fetchToplistsGalleries(host, type.categoryIndex, pageNum)
                     }
                     await send(.fetchGalleriesDone(type: type, result: result))
@@ -191,7 +192,7 @@ public struct ToplistsReducer: Sendable {
                 let pageNum = pageNumber.current + 1
                 let host = state.setting.galleryHost
                 return .run { [type = state.type] send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await galleryClient.fetchMoreToplistsGalleries(host, type.categoryIndex, pageNum)
                     }
                     await send(.fetchMoreGalleriesDone(type: type, result: result))

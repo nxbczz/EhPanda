@@ -1,6 +1,7 @@
 import AppComponents
 import AppModels
 import AppTools
+import Backport
 import Resources
 import SFSafeSymbols
 import SwiftUI
@@ -179,7 +180,7 @@ struct CommentButton: View {
             .background(backgroundColor)
             .clipShape(shape)
         }
-        .glassEffect(.clear.interactive(), in: shape)
+        .backportGlassEffect(.clear.interactive(), in: shape)
         .interactiveHover(.highlight, in: shape)
     }
 }

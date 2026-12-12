@@ -2,6 +2,7 @@ import AppComponents
 import AppModels
 import AppTools
 import AutomationIdentifiers
+import Backport
 import ComposableArchitecture
 import Resources
 import SFSafeSymbols
@@ -172,7 +173,7 @@ struct GeneralSettingView: View {
         .onChange(of: setting.enableTagsExtension) { _, _ in
             store.send(.delegate(.enableTagsExtensionChanged))
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .backportScrollEdgeEffectStyle(.soft, for: .top)
         .navigationTitle(.general)
     }
 

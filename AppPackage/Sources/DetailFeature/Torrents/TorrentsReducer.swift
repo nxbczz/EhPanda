@@ -1,6 +1,7 @@
 import AnalyticsClient
 public import AppComponents
 public import AppModels
+import Backport
 import ClipboardClient
 public import ComposableArchitecture
 import FileClient
@@ -86,7 +87,7 @@ public struct TorrentsReducer: Sendable {
 
             case .fetchTorrent(let hash, let torrentURL):
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await DataRequest(url: torrentURL).response()
                     }
                     await send(.fetchTorrentDone(hash: hash, result: result))
@@ -104,7 +105,7 @@ public struct TorrentsReducer: Sendable {
                 state.loadingState = .loading
                 let host = state.setting.galleryHost
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await GalleryTorrentsRequest(
                             host: host,
                             gid: gid,

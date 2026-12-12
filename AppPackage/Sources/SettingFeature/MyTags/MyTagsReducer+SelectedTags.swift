@@ -1,5 +1,6 @@
 import AppComponents
 import AppModels
+import Backport
 import ComposableArchitecture
 import Foundation
 import MyTagsClient
@@ -63,7 +64,7 @@ extension MyTagsReducer {
                 state.selectedTagsRequest = .move
                 let host = state.setting.galleryHost
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await myTagsClient.moveTags(host, tagIDs, tagSet.id, targetTagSetID)
                     }
                     // The rows leave with the list's animation.
@@ -128,7 +129,7 @@ extension MyTagsReducer {
                 state.selectedTagsRequest = .delete
                 let host = state.setting.galleryHost
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await myTagsClient.removeTags(host, tagIDs, tagSetID)
                     }
                     // The rows leave with the list's animation.
@@ -195,7 +196,7 @@ extension MyTagsReducer {
     /// refresh or a switch of set must not cancel it, nor it them.
     private func fetchMoveTarget(_ tagSetID: Int, host: GalleryHost) -> Effect<Action> {
         .run { send in
-            let result = await Result.Swift::init { () async throws(AppError) in
+            let result = await Result.backportCatching { () async throws(AppError) in
                 try await myTagsClient.fetchTagSet(host, tagSetID)
             }
             await send(.moveTargetFetched(result))

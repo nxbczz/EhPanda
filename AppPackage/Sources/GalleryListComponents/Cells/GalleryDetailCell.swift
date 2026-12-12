@@ -1,6 +1,7 @@
 import AppComponents
 public import AppModels
 import AppTools
+import Backport
 import SFSafeSymbols
 import Sharing
 public import SwiftUI
@@ -301,7 +302,7 @@ private struct GalleryDetailCellContent: View {
             // so the separator falls back to the text column's leading edge (the pre-sweep
             // inset). Do not remove.
             .labelStyle(.titleAndIcon)
-            .labelIconToTitleSpacing(2)
+            .backportLabelIconToTitleSpacing(2)
             .lineLimit(statLineLimit)
             .font(.footnote)
             .foregroundStyle(.secondary)

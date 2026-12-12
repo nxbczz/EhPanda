@@ -1,6 +1,7 @@
 import AppComponents
 import AppModels
 import AppTools
+import Backport
 import ComposableArchitecture
 import GalleryListComponents
 import Resources
@@ -109,13 +110,13 @@ struct DownloadInspectorView: View {
                 .listStyle(.insetGrouped)
             }
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .backportScrollEdgeEffectStyle(.soft, for: .top)
         .toast($store.scope(\.$toast, action: \.toast))
         .navigationTitle(.downloadStatus)
         .toolbarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button(role: .close, action: dismiss.callAsFunction)
+                BackportRoleButton(role: .close, action: dismiss.callAsFunction)
             }
         }
     }

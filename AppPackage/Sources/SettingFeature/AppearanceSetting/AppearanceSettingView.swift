@@ -1,6 +1,7 @@
 import AppComponents
 import AppModels
 import AppTools
+import Backport
 import ComposableArchitecture
 import Resources
 import SFSafeSymbols
@@ -81,7 +82,7 @@ struct AppearanceSettingView: View {
                 )
             }
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .backportScrollEdgeEffectStyle(.soft, for: .top)
         .navigationTitle(.appearance)
         .onChange(of: setting.preferredColorScheme) { _, newValue in
             store.send(.preferredColorSchemeChanged(newValue))
@@ -111,7 +112,7 @@ struct AppIconView: View {
                 }
             }
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .backportScrollEdgeEffectStyle(.soft, for: .top)
         .navigationTitle(.appIcon)
     }
 }

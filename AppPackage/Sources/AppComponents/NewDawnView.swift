@@ -1,5 +1,6 @@
 public import AppModels
 import AppTools
+import Backport
 import Resources
 public import SwiftUI
 
@@ -104,7 +105,7 @@ public struct NewDawnView: View {
                 .padding()
                 .frame(maxWidth: .infinity, minHeight: max(0, containerHeight - scrollTopMargin))
             }
-            .scrollEdgeEffectStyle(.soft, for: .top)
+            .backportScrollEdgeEffectStyle(.soft, for: .top)
             .contentMargins(.top, scrollTopMargin, for: .scrollContent)
             .scrollIndicators(.hidden)
             .scrollBounceBehavior(.basedOnSize)

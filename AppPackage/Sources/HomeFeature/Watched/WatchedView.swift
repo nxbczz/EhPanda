@@ -1,6 +1,7 @@
 import AppComponents
 import AppModels
 import AppTools
+import Backport
 import ComposableArchitecture
 import CookieClient
 import DateSeekFeature
@@ -85,7 +86,7 @@ struct WatchedView: View {
         } else {
             NotLoginView(action: { store.send(.onNotLoginViewButtonTapped) })
                 .transition(.opacity)
-                .scrollEdgeEffectStyle(.soft, for: .top)
+                .backportScrollEdgeEffectStyle(.soft, for: .top)
         }
     }
 

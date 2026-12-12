@@ -1,4 +1,5 @@
 import AppComponents
+import Backport
 import ComposableArchitecture
 import CookieClient
 import Foundation
@@ -21,7 +22,7 @@ struct ReportPageSheet: View {
                 url: input.url, cookies: input.cookies, loadsPage: Self.loadsPage
             )
                 .ignoresSafeArea(edges: .bottom)
-                .scrollEdgeEffectStyle(.soft, for: .top)
+                .backportScrollEdgeEffectStyle(.soft, for: .top)
                 .toolbar {
                     SheetCloseToolbar()
                 }

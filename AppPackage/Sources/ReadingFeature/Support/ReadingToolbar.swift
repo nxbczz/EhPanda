@@ -2,6 +2,7 @@ import AppComponents
 import AppModels
 import AppTools
 import AutomationIdentifiers
+import Backport
 import Resources
 import SFSafeSymbols
 import SFSafeSymbolsExt
@@ -45,9 +46,9 @@ struct ReadingToolbar: ToolbarContent {
                 .padding(.horizontal, 12)
                 // Match the native toolbar glass height while allowing taller content to grow.
                 .frame(minHeight: 44)
-                .glassEffect(.regular)
+                .backportGlassEffect(.regular)
         }
-        .sharedBackgroundVisibility(.hidden)
+        .backportSharedBackgroundHidden()
         .visibilityPriority(.high)
         ToolbarItem(placement: .topBarTrailing) {
             Button {

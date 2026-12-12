@@ -2,6 +2,7 @@ import AppComponents
 import AppModels
 import AppTools
 import AutomationIdentifiers
+import Backport
 public import ComposableArchitecture
 import DetailFeature
 import FiltersFeature
@@ -39,7 +40,7 @@ public struct SearchRootView: View {
                 )
             }
             .scrollIndicators(.hidden)
-            .scrollEdgeEffectStyle(.soft, for: .top)
+            .backportScrollEdgeEffectStyle(.soft, for: .top)
             .onGeometryChange(for: CGFloat.self, of: \.size.height) {
                 containerHeight = $0
             }
@@ -82,7 +83,7 @@ public struct SearchRootView: View {
                 galleryDestination(store)
             }
         }
-        .scrollEdgeEffectStyle(tabBarPlacement == .bottomBar ? .soft : .automatic, for: .bottom)
+        .backportScrollEdgeEffectStyle(tabBarPlacement == .bottomBar ? .soft : .automatic, for: .bottom)
     }
 
     @ContentBuilder private func toolbar() -> some ToolbarContent {

@@ -41,7 +41,7 @@ private extension Parser {
         guard let containerNode = doc.at_xpath("//div [@id='dms']") ?? doc.at_xpath("//div [@class='searchnav']")
         else { return nil }
 
-        var dmsNode: any XMLElement?
+        var dmsNode: (any XMLElement)?
         for select in containerNode.xpath("//select") where select["onchange"]?.contains("inline_set=dm_") == true {
             dmsNode = select
             break
@@ -321,7 +321,7 @@ private extension Parser {
         throw AppError.parseFailed
     }
 
-    static func parseGalleryTags(node: any XMLElement?) throws -> [GalleryTag] {
+    static func parseGalleryTags(node: (any XMLElement)?) throws -> [GalleryTag] {
         guard let node = node else { throw AppError.parseFailed }
         // Tags arrive one per node and are grouped by namespace. `namespaceOrder` preserves the
         // first-appearance order the rendered tag list depends on, which a bare dictionary loses.

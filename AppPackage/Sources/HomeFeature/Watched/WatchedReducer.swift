@@ -1,6 +1,7 @@
 import AnalyticsClient
 public import AppModels
 import AppTools
+import Backport
 public import ComposableArchitecture
 import CookieClient
 public import DateSeekFeature
@@ -158,7 +159,7 @@ public struct WatchedReducer: Sendable {
                 let filter = state.watchedFilter
                 let host = state.setting.galleryHost
                 return .run { [keyword = state.keyword] send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await galleryClient.fetchWatchedGalleries(host, filter, keyword)
                     }
                     await send(.fetchGalleriesDone(result))
@@ -189,7 +190,7 @@ public struct WatchedReducer: Sendable {
                 let filter = state.watchedFilter
                 let host = state.setting.galleryHost
                 return .run { [keyword = state.keyword] send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await galleryClient.fetchMoreWatchedGalleries(host, filter, cursor, keyword)
                     }
                     await send(.fetchMoreGalleriesDone(result))
@@ -236,7 +237,7 @@ public struct WatchedReducer: Sendable {
                 state.pageNumber.resetPages()
                 let host = state.setting.galleryHost
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await galleryClient.fetchDateSeekGalleries(host, url)
                     }
                     await send(.performDateSeekDone(result))

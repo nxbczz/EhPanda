@@ -1,6 +1,7 @@
 import AnalyticsClient
 public import AppModels
 import AppTools
+import Backport
 public import ComposableArchitecture
 public import DateSeekFeature
 public import DetailFeature
@@ -165,7 +166,7 @@ public struct SearchReducer: Sendable {
                 return .merge(
                     historyEffect,
                     .run { [lastKeyword = state.lastKeyword] send in
-                        let result = await Result.Swift::init { () async throws(AppError) in
+                        let result = await Result.backportCatching { () async throws(AppError) in
                             try await galleryClient.fetchSearchGalleries(host, lastKeyword, filter)
                         }
                         await send(.fetchGalleriesDone(result))
@@ -213,7 +214,7 @@ public struct SearchReducer: Sendable {
                 let filter = state.searchFilter
                 let host = state.setting.galleryHost
                 return .run { [lastKeyword = state.lastKeyword] send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await galleryClient.fetchMoreSearchGalleries(host, lastKeyword, filter, cursor)
                     }
                     await send(.fetchMoreGalleriesDone(result))
@@ -260,7 +261,7 @@ public struct SearchReducer: Sendable {
                 state.pageNumber.resetPages()
                 let host = state.setting.galleryHost
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await galleryClient.fetchDateSeekGalleries(host, url)
                     }
                     await send(.performDateSeekDone(result))

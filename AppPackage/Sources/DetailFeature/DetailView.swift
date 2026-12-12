@@ -2,6 +2,7 @@ import AppComponents
 import AppModels
 import AppTools
 import AutomationIdentifiers
+import Backport
 public import ComposableArchitecture
 import CookieClient
 import Kingfisher
@@ -217,7 +218,7 @@ private extension DetailView {
             .padding(.top, 25)
         }
         .scrollIndicators(.hidden)
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .backportScrollEdgeEffectStyle(.soft, for: .top)
         .revealed(store.galleryDetail != nil)
         .overlay {
             LoadingView()
@@ -320,7 +321,7 @@ private extension DetailView {
             }
             .sheet(item: $store.destination.share, id: \.absoluteString) { url in
                 ActivityView(activityItems: [url.wrappedValue])
-                    .scrollEdgeEffectStyle(.soft, for: .top)
+                    .backportScrollEdgeEffectStyle(.soft, for: .top)
                     .privacyMask()
             }
     }
@@ -362,7 +363,7 @@ private extension DetailView {
                 Button(.RLocalizable.retry) {
                     store.send(.fetchGalleryDetail)
                 }
-                .buttonStyle(.glass)
+                .backportGlassButtonStyle()
                 .buttonBorderShape(.capsule)
                 .interactiveHover(.highlight, in: .capsule)
             }

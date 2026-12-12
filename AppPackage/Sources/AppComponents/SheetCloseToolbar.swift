@@ -1,3 +1,4 @@
+import Backport
 public import SwiftUI
 
 /// Keeps dismissal beside the sheet's title, including when other tools use a vertical bar.
@@ -16,7 +17,7 @@ public struct SheetCloseToolbar: ToolbarContent {
 
     private var closeItem: some ToolbarContent {
         ToolbarItem(placement: .topBarLeading) {
-            Button(role: .close, action: dismiss.callAsFunction)
+            BackportRoleButton(role: .close, action: dismiss.callAsFunction)
         }
     }
 }

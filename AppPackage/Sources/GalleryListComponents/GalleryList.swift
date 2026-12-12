@@ -2,6 +2,7 @@ import AppComponents
 public import AppModels
 import AppTools
 import AutomationIdentifiers
+import Backport
 import CasePathsCore
 import Resources
 public import SwiftUI
@@ -143,7 +144,7 @@ public struct GalleryList: View {
             noticeUnmeasured = noticeBottom == nil
         }
         .refreshable { fetchAction?() }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .backportScrollEdgeEffectStyle(.soft, for: .top)
         .onChange(of: galleries.map(\.id), initial: true) { previousIDs, ids in
             scrollPosition.wrappedValue = GalleryScrollAnchor.retaining(
                 scrollPosition.wrappedValue, previousIDs: previousIDs, currentIDs: ids
@@ -401,7 +402,7 @@ private struct GridList: View {
                     .padding(.horizontal)
             }
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .backportScrollEdgeEffectStyle(.soft, for: .top)
         .scrollPosition(id: $scrollPositionID, anchor: .top)
     }
 

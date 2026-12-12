@@ -1,4 +1,5 @@
 import AppModels
+import Backport
 import ComposableArchitecture
 import CookieClient
 import DownloadClient
@@ -22,7 +23,7 @@ extension DetailReducer {
                 state.didRequestVersionMetadata = false
                 state.galleryVersionMetadata = nil
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await galleryClient.fetchGalleryDetail(galleryID, galleryURL)
                     }
                     await send(.fetchGalleryDetailDone(result))
@@ -122,7 +123,7 @@ extension DetailReducer {
                 let token = state.gallery.token
                 let rating = state.userRating
                 return .run { [host, apiKey, token, rating] send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await RateGalleryRequest(
                             host: host,
                             apiuid: apiuid,
@@ -142,7 +143,7 @@ extension DetailReducer {
                 let gid = state.gallery.id
                 let token = state.gallery.token
                 return .run { [host, gid, token] send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await FavorGalleryRequest(
                             host: host,
                             gid: gid,
@@ -157,7 +158,7 @@ extension DetailReducer {
 
             case .unfavorGallery:
                 return .run { [host = state.setting.galleryHost, galleryID = state.gallery.id] send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await UnfavorGalleryRequest(host: host, gid: galleryID).response()
                     }
                     await send(.unfavorGalleryDone(result))
@@ -187,7 +188,7 @@ extension DetailReducer {
             case .postComment(let galleryURL):
                 guard !state.commentContent.isEmpty else { return .none }
                 return .run { [commentContent = state.commentContent] send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await CommentGalleryRequest(
                             content: commentContent,
                             galleryURL: galleryURL
@@ -224,7 +225,7 @@ extension DetailReducer {
                 let apiKey = state.apiKey
                 let token = state.gallery.token
                 return .run { [host, apiKey, token] send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await VoteGalleryTagRequest(
                             host: host,
                             apiuid: apiuid,

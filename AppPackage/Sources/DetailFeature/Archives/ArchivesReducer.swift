@@ -2,6 +2,7 @@ import AnalyticsClient
 public import AppComponents
 public import AppModels
 import AppTools
+import Backport
 public import ComposableArchitecture
 import CookieClient
 public import Foundation
@@ -68,7 +69,7 @@ public struct ArchivesReducer: Sendable {
                 guard state.loadingState != .loading else { return .none }
                 state.loadingState = .loading
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await GalleryArchiveRequest(archiveURL: archiveURL)
                             .response()
                     }
@@ -104,7 +105,7 @@ public struct ArchivesReducer: Sendable {
                     return .none
                 }
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await GalleryArchiveFundsRequest(
                             gid: gid,
                             galleryURL: galleryURL
@@ -127,7 +128,7 @@ public struct ArchivesReducer: Sendable {
                 else { return .none }
                 state.toast = .communicating
                 return .run {send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await SendDownloadCommandRequest(
                             archiveURL: archiveURL,
                             resolution: selectedArchive.resolution.parameter

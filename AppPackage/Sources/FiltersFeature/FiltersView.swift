@@ -1,6 +1,7 @@
 import AppComponents
 import AppModels
 import AppTools
+import Backport
 public import ComposableArchitecture
 import Resources
 public import SwiftUI
@@ -43,11 +44,11 @@ public struct FiltersView: View {
                     submitAction: { store.send(.onTextFieldSubmitted) }
                 )
             }
-            .scrollEdgeEffectStyle(.soft, for: .top)
+            .backportScrollEdgeEffectStyle(.soft, for: .top)
             .synchronize($store.focusedBound, $focusedBound)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .cancel, action: dismiss.callAsFunction)
+                    BackportRoleButton(role: .cancel, action: dismiss.callAsFunction)
                 }
             }
             .navigationTitle(.RLocalizable.filters)

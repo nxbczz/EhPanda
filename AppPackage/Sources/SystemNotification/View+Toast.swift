@@ -8,6 +8,7 @@
 public import AppComponents
 public import AppModels
 import AppTools
+import Backport
 public import ComposableArchitecture
 public import SwiftUI
 
@@ -73,7 +74,7 @@ private struct ToastViewModifier: ViewModifier {
                         }
                     }
                     .accessibilitySortPriority(-1)
-                    .glassEffect(.regular, in: .capsule)
+                    .backportGlassEffect(.regular, in: .capsule)
                     .id(id)
                     .padding(.horizontal)
                     .padding(.bottom)

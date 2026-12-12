@@ -1,6 +1,7 @@
 import AppComponents
 import AppModels
 import AppTools
+import Backport
 import ComposableArchitecture
 import Resources
 import SwiftUI
@@ -51,7 +52,7 @@ struct AboutView: View {
                 }
             }
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .backportScrollEdgeEffectStyle(.soft, for: .top)
         .navigationTitle(.ehPanda)
         .toolbar {
             ToolbarItem(placement: .largeSubtitle) {

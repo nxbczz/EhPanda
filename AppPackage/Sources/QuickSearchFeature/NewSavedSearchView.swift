@@ -1,3 +1,4 @@
+import Backport
 public import ComposableArchitecture
 public import SwiftUI
 
@@ -28,7 +29,7 @@ public struct NewSavedSearchView: View {
 
     private func toolbar() -> some ToolbarContent {
         ToolbarItem(placement: .cancellationAction) {
-            Button(role: .cancel, action: dismiss.callAsFunction)
+            BackportRoleButton(role: .cancel, action: dismiss.callAsFunction)
         }
     }
 }

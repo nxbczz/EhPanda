@@ -1,5 +1,6 @@
 public import AppModels
 import AppTools
+import Backport
 public import ComposableArchitecture
 import DownloadClient
 public import Foundation
@@ -198,7 +199,7 @@ public struct PreviewsReducer: Sendable {
                 state.loadingState = .loading
                 let pageNum = state.previewConfig.pageNumber(index: index)
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await GalleryPreviewURLsRequest(
                             galleryURL: galleryURL,
                             pageNum: pageNum

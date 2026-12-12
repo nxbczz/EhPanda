@@ -12,7 +12,12 @@ public extension View {
                 await translator.sessionEnded(work.id)
                 return
             }
-            defer { session.cancel() }
+            defer {
+                // iOS 18 backport: an explicit session cancel arrives in iOS 26; earlier sessions end with the task.
+                if #available(iOS 26.0, *) {
+                    session.cancel()
+                }
+            }
             for await batch in work.requests {
                 guard !Task.isCancelled, await translator.session?.id == work.id else { break }
                 let requests = batch.sources.map { source in
@@ -36,9 +41,12 @@ public extension View {
                         return
                     }
                     // Readiness classifies a model failure; it is never polled or used as a barrier.
-                    guard await session.isReady else {
-                        await translator.modelsUnavailable(in: work.id, with: error)
-                        return
+                    // iOS 18 backport: readiness is iOS 26 API; earlier systems report the failure as is.
+                    if #available(iOS 26.0, *) {
+                        guard await session.isReady else {
+                            await translator.modelsUnavailable(in: work.id, with: error)
+                            return
+                        }
                     }
                     result = .failure(error)
                 }

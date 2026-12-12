@@ -1,4 +1,5 @@
 import AppModels
+import Backport
 import OSLogExt
 import SwiftUI
 import WebKit
@@ -94,7 +95,7 @@ final class ChallengeWebViewController: UIViewController, WKHTTPCookieStoreObser
         cookieStore = dataStore.httpCookieStore
         webView = WKWebView(frame: .zero, configuration: configuration)
         super.init(nibName: nil, bundle: nil)
-        webView.scrollView.topEdgeEffect.style = .soft
+        webView.scrollView.backportUseSoftTopEdgeEffect()
         webView.navigationDelegate = self
     }
 

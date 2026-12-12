@@ -1,5 +1,6 @@
 public import AppModels
 import AppTools
+import Backport
 import Resources
 import SFSafeSymbols
 public import SwiftUI
@@ -84,10 +85,10 @@ public struct DateSeekPickerView: View {
             }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .cancel, action: dismiss.callAsFunction)
+                    BackportRoleButton(role: .cancel, action: dismiss.callAsFunction)
                 }
             }
-            .scrollEdgeEffectStyle(.soft, for: .top)
+            .backportScrollEdgeEffectStyle(.soft, for: .top)
             .navigationTitle(.RLocalizable.dateSeek)
             .toolbarTitleDisplayMode(.large)
         }
@@ -125,7 +126,7 @@ private struct SeekButton: View {
             .padding(.horizontal, 8)
         }
         .buttonBorderShape(.buttonBorder)
-        .buttonStyle(.glass(.clear))
+        .backportGlassButtonStyle(.clear)
         .interactiveHover(.highlight, in: ButtonBorderShape.buttonBorder)
     }
 }

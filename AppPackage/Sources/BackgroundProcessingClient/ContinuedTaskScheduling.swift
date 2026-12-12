@@ -84,7 +84,11 @@ extension ContinuedTaskScheduling {
         // registration and launch; no device run has yet exercised a reused identifier's second
         // submission, so it must not be read as evidence for that.
         register: { identifier, launchHandler in
-            BGTaskScheduler.shared.register(
+            // iOS 18 backport: continued-processing tasks and wildcard identifiers arrive in iOS 26. Registering
+            // the session's identifier on an earlier system would name an identifier the permitted list cannot
+            // match, which raises an exception, so the system is reported as refusing the registration instead.
+            guard #available(iOS 26.0, *) else { return false }
+            return BGTaskScheduler.shared.register(
                 forTaskWithIdentifier: identifier,
                 using: .main
             ) { task in
@@ -111,12 +115,16 @@ extension ContinuedTaskScheduling {
     )
 }
 
+/// Thrown on a system older than iOS 26, which has no continued-processing tasks to submit.
+struct ContinuedProcessingUnavailableError: Error {}
+
 @concurrent
 private func submitTaskRequest(
     identifier: String,
     title: String,
     subtitle: String
 ) async throws {
+    guard #available(iOS 26.0, *) else { throw ContinuedProcessingUnavailableError() }
     let request = BGContinuedProcessingTaskRequest(
         identifier: identifier,
         title: title,
@@ -125,7 +133,7 @@ private func submitTaskRequest(
     // A request the system cannot start immediately waits behind other work instead of
     // failing outright, which matters because nothing catches a lost session.
     request.strategy = .queue
-    try await BGTaskScheduler.shared.submitTaskRequest(request)
+    try BGTaskScheduler.shared.submit(request)
 }
 
 /// Forwards ``ContinuedProcessingTasking`` straight to a system task, and does nothing else.
@@ -133,6 +141,7 @@ private func submitTaskRequest(
 /// Every line here is untestable by construction, which is the point: this adapter and the live
 /// scheduling value above are the whole of the untestable surface, and the store's lifecycle
 /// logic now sits on the far side of them.
+@available(iOS 26.0, *)
 @MainActor
 final class SystemContinuedTask: ContinuedProcessingTasking {
     private let task: BGContinuedProcessingTask

@@ -1,5 +1,6 @@
 import AppComponents
 import AppModels
+import Backport
 public import ComposableArchitecture
 import Resources
 import SFSafeSymbols
@@ -51,7 +52,7 @@ public struct FolderManagerView: View {
                         }
                 }
             }
-            .scrollEdgeEffectStyle(.soft, for: .top)
+            .backportScrollEdgeEffectStyle(.soft, for: .top)
             .overlay(content: { stateOverlay })
             .confirmationDialog(
                 $store.scope(\.$confirmationDialog, action: \.confirmationDialog)
@@ -123,7 +124,7 @@ public struct FolderManagerView: View {
     private func toolbar() -> some ToolbarContent {
         Group {
             ToolbarItem(placement: .cancellationAction) {
-                Button(role: .close, action: dismiss.callAsFunction)
+                BackportRoleButton(role: .close, action: dismiss.callAsFunction)
             }
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Button {

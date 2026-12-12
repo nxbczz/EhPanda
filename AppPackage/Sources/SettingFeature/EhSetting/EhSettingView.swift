@@ -1,5 +1,6 @@
 import AppComponents
 import AppModels
+import Backport
 import ComposableArchitecture
 import Resources
 import Sharing
@@ -48,7 +49,7 @@ struct EhSettingView: View {
                     $0.visible(store.loadingState.is(\.failed))
                 }
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .backportScrollEdgeEffectStyle(.soft, for: .top)
         .navigationTitle(.hostSettings(galleryHost.rawValue))
     }
     // MARK: Form
@@ -95,7 +96,7 @@ struct EhSettingView: View {
                 MultiplePageViewerSection(ehSetting: ehSetting, updatingOptions: store.updatingOptions)
             }
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
+        .backportScrollEdgeEffectStyle(.soft, for: .top)
     }
 }
 

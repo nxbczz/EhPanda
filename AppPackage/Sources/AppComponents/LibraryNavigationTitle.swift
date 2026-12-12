@@ -1,3 +1,4 @@
+import Backport
 import Resources
 public import SwiftUI
 
@@ -14,7 +15,7 @@ public struct LibraryNavigationTitle: ViewModifier {
     public func body(content: Content) -> some View {
         content
             .navigationTitle(menu == nil ? title : String(localized: .RLocalizable.library))
-            .navigationSubtitle(menu.map({ String(localized: $0.sourceTitle) }) ?? "")
+            .backportNavigationSubtitle(menu.map({ String(localized: $0.sourceTitle) }) ?? "")
             .toolbarTitleDisplayMode(menu == nil ? .inlineLarge : .inline)
             .toolbarRole(menu == nil ? .automatic : .browser)
             .toolbarMinimizationBehavior(menu == nil ? .automatic : .never, for: .navigationBar)

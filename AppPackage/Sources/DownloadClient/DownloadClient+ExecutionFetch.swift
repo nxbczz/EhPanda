@@ -1,4 +1,5 @@
 public import AppModels
+import Backport
 import Foundation
 import NetworkingFeature
 import Resources
@@ -121,7 +122,7 @@ extension DownloadCoordinator {
         gid: String,
         token: String
     ) async -> Result<DownloadVersionMetadata, AppError> {
-        await Result.Swift::init { () async throws(AppError) in
+        await Result.backportCatching { () async throws(AppError) in
             try await GalleryVersionMetadataRequest(
                 host: host,
                 gid: gid,

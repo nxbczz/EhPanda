@@ -181,7 +181,7 @@ private extension Parser {
         return isLargePreview ? .large(rows: rowsCount) : .normal(rows: rowsCount)
     }
 
-    static func parseCoverURL(node: any XMLElement?) throws -> URL {
+    static func parseCoverURL(node: (any XMLElement)?) throws -> URL {
         guard let coverHTML = node?.at_xpath("//div [@id='gd1']")?.innerHTML,
               let rangeA = coverHTML.range(of: "url("), let rangeB = coverHTML.range(of: ")"),
               let url = URL(string: .init(coverHTML[rangeA.upperBound..<rangeB.lowerBound]))
@@ -218,7 +218,7 @@ private extension Parser {
         return tags
     }
 
-    static func parseArcAndTor(node: any XMLElement?) throws -> (archiveURL: URL?, torrentCount: Int) {
+    static func parseArcAndTor(node: (any XMLElement)?) throws -> (archiveURL: URL?, torrentCount: Int) {
         guard let node = node else { throw AppError.parseFailed }
 
         var archiveURL: URL?
@@ -251,7 +251,7 @@ private extension Parser {
     }
 
     // swiftlint:disable:next cyclomatic_complexity
-    static func parseInfoPanel(node: any XMLElement?) throws -> InfoPanel {
+    static func parseInfoPanel(node: (any XMLElement)?) throws -> InfoPanel {
         guard let object = node?.xpath("//tr")
         else { throw AppError.parseFailed }
 
@@ -329,7 +329,7 @@ private extension Parser {
         return .no(reason: reason)
     }
 
-    static func parseUploader(node: any XMLElement?) throws -> String {
+    static func parseUploader(node: (any XMLElement)?) throws -> String {
         guard let gdnNode = node?.at_xpath("//div [@id='gdn']") else {
             throw AppError.parseFailed
         }

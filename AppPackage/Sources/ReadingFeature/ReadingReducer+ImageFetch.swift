@@ -1,5 +1,6 @@
 import AppModels
 import AppTools
+import Backport
 import ComposableArchitecture
 import CookieClient
 import DownloadClient
@@ -23,7 +24,7 @@ extension ReadingReducer {
                 state.previewLoadingStates[page] = .loading
                 let pageNum = state.previewConfig.pageNumber(index: page)
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await GalleryPreviewURLsRequest(
                             galleryURL: galleryURL,
                             pageNum: pageNum
@@ -146,7 +147,7 @@ extension ReadingReducer {
                 }
                 let pageNum = state.previewConfig.pageNumber(index: page)
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await ThumbnailURLsRequest(
                             galleryURL: galleryURL,
                             pageNum: pageNum
@@ -186,7 +187,7 @@ extension ReadingReducer {
                     return .none
                 }
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await GalleryNormalImageURLsRequest(
                             thumbnailURLs: thumbnailURLs
                         )
@@ -231,7 +232,7 @@ extension ReadingReducer {
                 let pageNum = state.previewConfig.pageNumber(index: page)
                 let host = state.setting.galleryHost
                 return .run { [thumbnailURL = state.thumbnailURLs[page]] send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await GalleryNormalImageURLRefetchRequest(
                             host: host,
                             index: page,
@@ -276,7 +277,7 @@ extension ReadingReducer {
                     return .none
                 }
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await MPVKeysRequest(mpvURL: mpvURL).response()
                     }
                     await send(.fetchMPVKeysDone(index: page, result: result))
@@ -331,7 +332,7 @@ extension ReadingReducer {
                 let skipServerIdentifier = isRefresh ? state.mpvSkipServerIdentifiers[page] : nil
                 let host = state.setting.galleryHost
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await GalleryMPVImageURLRequest(
                             host: host,
                             gid: gidInteger,

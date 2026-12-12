@@ -1,5 +1,6 @@
 import AppComponents
 import AppTools
+import Backport
 public import ComposableArchitecture
 import DetailFeature
 import ReadingSettingFeature
@@ -42,13 +43,13 @@ public struct SettingView: View {
                 }
                 .padding(.vertical, 40).padding(.horizontal)
             }
-            .scrollEdgeEffectStyle(.soft, for: .top)
+            .backportScrollEdgeEffectStyle(.soft, for: .top)
             .navigationTitle(.RLocalizable.setting)
             .toolbarTitleDisplayMode(designedTitleDisplayMode)
         } destination: { pathStore in
             destination(pathStore)
         }
-        .scrollEdgeEffectStyle(softBottomEdge ? .soft : .automatic, for: .bottom)
+        .backportScrollEdgeEffectStyle(softBottomEdge ? .soft : .automatic, for: .bottom)
         .contentMargins(.bottom, softBottomEdge ? Self.softBottomEdgeClearance : 0, for: .scrollContent)
     }
 

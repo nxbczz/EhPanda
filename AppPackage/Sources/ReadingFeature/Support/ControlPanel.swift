@@ -2,6 +2,7 @@ import AppComponents
 import AppModels
 import AppTools
 import AutomationIdentifiers
+import Backport
 import Resources
 import SFSafeSymbols
 import SFSafeSymbolsExt
@@ -85,7 +86,7 @@ struct ControlPanel<G: Gesture>: View {
                             .frame(width: sliderRowHeight, height: sliderRowHeight)
                         }
                         .buttonStyle(.plain)
-                        .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 16))
+                        .backportGlassEffect(.regular.interactive(), in: .rect(cornerRadius: 16))
                         .interactiveHover(.highlight, in: .rect(cornerRadius: 16))
                         .accessibilityIdentifier(AccessibilityIdentifiers.readingMoveControls)
                         .environment(\.layoutDirection, layoutDirection)
@@ -183,7 +184,7 @@ private struct LowerPanel<G: Gesture>: View {
                         .frame(width: closeButtonSize, height: closeButtonSize)
                 }
                 .foregroundStyle(.primary)
-                .glassEffect(.regular.interactive())
+                .backportGlassEffect(.regular.interactive())
                 .interactiveHover(.highlight, in: .capsule)
                 .gesture(dismissGesture)
                 .accessibilityFocused(controlFocus, equals: .close)
@@ -263,7 +264,7 @@ private struct LowerPanel<G: Gesture>: View {
                 .accessibilityIdentifier(AccessibilityIdentifiers.readingSliderRow)
             }
             .frame(maxWidth: fillsWidth ? .infinity : nil)
-            .glassEffect(in: .rect(cornerRadius: 16))
+            .backportGlassEffect(in: .rect(cornerRadius: 16))
             .padding(.horizontal, SliderPreivew.outerPadding)
         }
         .accessibilityElement(children: .contain)

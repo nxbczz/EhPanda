@@ -2,6 +2,7 @@ import AnalyticsClient
 import AppComponents
 public import AppModels
 import AppTools
+import Backport
 public import ComposableArchitecture
 public import DetailFeature
 import DownloadClient
@@ -155,7 +156,7 @@ public struct HistoryReducer: Sendable {
                 let host = state.setting.galleryHost
                 state.loadingState = .loading
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await galleryClient.fetchGalleriesMetadata(host, pairs)
                     }
                     await send(.fetchGalleriesDone(result: result, endIndex: end))
@@ -192,7 +193,7 @@ public struct HistoryReducer: Sendable {
                 let host = state.setting.galleryHost
                 state.footerLoadingState = .loading
                 return .run { send in
-                    let result = await Result.Swift::init { () async throws(AppError) in
+                    let result = await Result.backportCatching { () async throws(AppError) in
                         try await galleryClient.fetchGalleriesMetadata(host, pairs)
                     }
                     await send(.fetchMoreGalleriesDone(result: result, endIndex: end))

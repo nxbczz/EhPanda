@@ -7,13 +7,13 @@ private let logger = Logger(category: .init(describing: DFRequest.self))
 public struct DFRequest {
     public var request: URLRequest
     private let stream: InputStream
-    private(set) weak var delegate: any DFRequestDelegate?
+    private(set) weak var delegate: (any DFRequestDelegate)?
     private lazy var streamHandler: DFStreamEventHandler?
         = DFStreamEventHandler(request: self)
 
     public init?(
         _ req: URLRequest,
-        delegate: any DFRequestDelegate? = nil
+        delegate: (any DFRequestDelegate)? = nil
     ) {
         self.delegate = delegate
         request = req.domainIPReplaced()

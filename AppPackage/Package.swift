@@ -82,6 +82,7 @@ enum Module: String {
     case appLaunchAutomationClient = "AppLaunchAutomationClient"
     case appModels = "AppModels"
     case appTools = "AppTools"
+    case backport = "Backport"
     case applicationClient = "ApplicationClient"
     case automationIdentifiers = "AutomationIdentifiers"
     case backgroundProcessingClient = "BackgroundProcessingClient"
@@ -217,7 +218,9 @@ extension PackageDescription.Target {
     ) -> PackageDescription.Target {
         target(
             name: module.rawValue,
-            dependencies: dependencies.map(\.targetDependency),
+            // iOS 18 backport: every module may use the Backport shims for APIs newer than its deployment target.
+            dependencies: (module == .backport ? dependencies : dependencies + [.module(.backport)])
+                .map(\.targetDependency),
             resources: resources?.map(\.value),
             swiftSettings: swiftSettings,
             plugins: plugins
@@ -268,6 +271,7 @@ extension PackageDescription.Target {
 
 // MARK: Target
 let targets: [PackageDescription.Target] = [
+    .target(module: .backport, resources: [.process(.resources)]),
     .target(
         module: .appFeature,
         dependencies: [
