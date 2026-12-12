@@ -224,9 +224,13 @@ public struct HistoryReducer: Sendable {
                 .cancellable(id: CancelID.observeDownloads, cancelInFlight: true)
 
             case .observeDownloadsDone(let downloads):
-                state.downloadBadges = Dictionary(
+                let downloadBadges = Dictionary(
                     uniqueKeysWithValues: downloads.map({ ($0.gid, $0.badge) })
                 )
+                // Progress snapshots often repeat the badges a list already shows; only a change re-renders it.
+                if state.downloadBadges != downloadBadges {
+                    state.downloadBadges = downloadBadges
+                }
                 return .none
             }
         }

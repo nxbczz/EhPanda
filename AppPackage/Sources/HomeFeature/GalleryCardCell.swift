@@ -2,6 +2,7 @@ import AppComponents
 public import AppModels
 import AppTools
 import AutomationIdentifiers
+import Backport
 import ColorfulX
 public import Kingfisher
 import SFSafeSymbols
@@ -102,7 +103,12 @@ public struct GalleryCardCell: View {
         .frame(maxWidth: .infinity)
         .background {
             if showsGradient {
-                CardGradientView(colors: colors, reduceMotion: reduceMotion, speed: animationSpeed)
+                // iOS 18 backport: the Metal gradient stays still on older systems, as it does with Reduce Motion.
+                CardGradientView(
+                    colors: colors,
+                    reduceMotion: reduceMotion || BackportDevice.prefersReducedEffects,
+                    speed: animationSpeed
+                )
                     // Cross-fade the focus handoff: the gradient is inserted/removed per focus
                     // change, and a bare conditional pops — the outgoing card's gradient would
                     // vanish in a single frame. A short opacity fade softens both edges without

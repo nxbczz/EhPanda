@@ -1,3 +1,4 @@
+import Backport
 public import SwiftUI
 
 /// A native List of galleries whose scroll anchor is the row a person sees at its top.
@@ -50,6 +51,16 @@ public struct GalleryAnchoredList<Content: View>: View {
             }
             .onChange(of: tracker.visibleID) { _, id in
                 guard let id, id != anchorID else { return }
+                // iOS 18 backport: while the list moves, older devices keep the anchor to themselves rather than
+                // send it through the store once per row; the scroll's end below hands over the final one.
+                if BackportDevice.prefersReducedEffects && tracker.isScrolling { return }
+                anchorID = id
+            }
+            .onScrollPhaseChange { _, phase in
+                tracker.isScrolling = phase.isScrolling
+                guard BackportDevice.prefersReducedEffects, !phase.isScrolling,
+                      let id = tracker.visibleID, id != anchorID
+                else { return }
                 anchorID = id
             }
         }
@@ -104,6 +115,8 @@ final class GalleryRowAnchorTracker {
     @ObservationIgnored private var rowFrames = [String: CGRect]()
     @ObservationIgnored private var visibleRows = Set<String>()
     @ObservationIgnored private var clearArea = CGRect.null
+    /// Whether the list is moving, read only by the iOS 18 backport to defer anchor updates.
+    @ObservationIgnored var isScrolling = false
 
     init(restoring id: String?) {
         phase = id.map(Phase.awaiting) ?? .tracking

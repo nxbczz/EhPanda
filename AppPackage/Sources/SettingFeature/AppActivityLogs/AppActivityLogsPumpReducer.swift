@@ -1,4 +1,5 @@
 public import AppModels
+import Backport
 public import ComposableArchitecture
 import Foundation
 import LogsClient
@@ -101,7 +102,8 @@ public struct AppActivityLogsPumpReducer: Sendable {
                             logs.withLock({ $0.append(contentsOf: batch) })
                         }
                         // A cancelled sleep throws `CancellationError`, which `.run` swallows.
-                        try await clock.sleep(for: .seconds(5))
+                        // iOS 18 backport: older devices read the log store less often; every batch is still drained.
+                        try await clock.sleep(for: .seconds(BackportDevice.prefersReducedEffects ? 30 : 5))
                     }
                 }
                 .cancellable(id: CancelID.pump)

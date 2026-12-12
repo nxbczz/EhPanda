@@ -1,6 +1,7 @@
 import AnimatedImageFeature
 import AppModels
 import AppTools
+import Backport
 import ComposableArchitecture
 public import Dependencies
 public import Foundation
@@ -72,6 +73,10 @@ extension LibraryClient {
                 // iOS 18 backport: decode downloaded covers off the main thread, so a scrolling list on an older
                 // device does not decode each newly shown cover during the frame that first draws it.
                 KingfisherManager.shared.defaultOptions.append(.backgroundDecode)
+                if BackportDevice.prefersReducedEffects {
+                    KingfisherManager.shared.cache.memoryStorage.config.totalCostLimit =
+                        Int(ProcessInfo.processInfo.physicalMemory / 8)
+                }
                 SDImageCache.shared.config.maxDiskSize = sdWebImageDiskSizeLimit
 
                 let sdConfig = URLSessionConfiguration.default

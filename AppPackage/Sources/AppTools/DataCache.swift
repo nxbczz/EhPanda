@@ -1,3 +1,4 @@
+public import Backport
 import CryptoKit
 public import Dependencies
 public import Foundation
@@ -36,7 +37,10 @@ public actor DataCache {
         public init(
             rootURL: URL = URL.cachesDirectory
                 .appending(path: "DataCache.reading", directoryHint: .isDirectory),
-            memoryCostLimit: Int = Int(ProcessInfo.processInfo.physicalMemory / 4),
+            // iOS 18 backport: an eighth of memory rather than a quarter on older, smaller-memory devices.
+            memoryCostLimit: Int = Int(
+                ProcessInfo.processInfo.physicalMemory / (BackportDevice.prefersReducedEffects ? 8 : 4)
+            ),
             maxDiskAge: TimeInterval = 7 * 24 * 60 * 60,
             diskSizeLimit: UInt64 = Self.defaultDiskSizeLimit
         ) {
