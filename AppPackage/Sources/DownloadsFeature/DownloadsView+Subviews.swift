@@ -179,7 +179,7 @@ struct DownloadInspectorPageGroupRow: View {
             Image(systemSymbol: status.symbol)
                 .foregroundStyle(status.tintColor)
                 .font(.title3)
-                .labelReservedIconWidth(24)
+                .backportLabelReservedIconWidth(24)
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 3) {

@@ -84,4 +84,14 @@ extension View {
             self
         }
     }
+
+    /// `labelReservedIconWidth(_:)` on iOS 26 and later; a frame of that width before that.
+    @ViewBuilder
+    public func backportLabelReservedIconWidth(_ width: CGFloat) -> some View {
+        if #available(iOS 26.0, *) {
+            labelReservedIconWidth(width)
+        } else {
+            frame(width: width)
+        }
+    }
 }

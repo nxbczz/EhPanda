@@ -271,7 +271,7 @@ extension PackageDescription.Target {
 
 // MARK: Target
 let targets: [PackageDescription.Target] = [
-    .target(module: .backport, resources: [.process(.resources)]),
+    .target(module: .backport, dependencies: [.targetDependency(.sfSafeSymbols)], resources: [.process(.resources)]),
     .target(
         module: .appFeature,
         dependencies: [

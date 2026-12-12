@@ -1,3 +1,4 @@
+import SFSafeSymbols
 public import SwiftUI
 
 /// The roles of the label-less role buttons iOS 26 introduced.
@@ -33,7 +34,7 @@ public struct BackportRoleButton: View {
                     Label {
                         Text("Close", bundle: .module)
                     } icon: {
-                        Image(systemName: "xmark")
+                        Image(systemSymbol: .xmark)
                     }
                 }
 

@@ -28,6 +28,15 @@ jobs:
           set -o pipefail
           xcodebuild -resolvePackageDependencies -skipMacroValidation -skipPackagePluginValidation \
             -scheme EhPanda 2>&1 | tee "$LOG_PATH/resolve.log"
+      - name: SwiftLint report
+        continue-on-error: true
+        run: |
+          swiftlint="$(find "$HOME/Library/Developer/Xcode/DerivedData" -path '*SwiftLintBinary.artifactbundle/macos/swiftlint' -type f | head -1)"
+          echo "swiftlint: $swiftlint"
+          "$swiftlint" version || true
+          set +e
+          "$swiftlint" lint AppPackage/Sources App ShareExtension 2>&1 | tee "$LOG_PATH/swiftlint.log" | grep -E "error:|warning:" | grep -v "warning:" | head -200
+          echo "swiftlint exit: ${PIPESTATUS[0]}"
       - name: Archive
         run: |
           set -o pipefail
