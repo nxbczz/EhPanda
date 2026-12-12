@@ -109,4 +109,15 @@ extension View {
             frame(minWidth: width)
         }
     }
+
+    /// `compositingGroup()` on iOS 26 and later only. Before that the view is clipped without first being flattened
+    /// offscreen, which keeps the same shape while saving older devices an offscreen pass per scrolling cell.
+    @ViewBuilder
+    public func backportCompositingGroupOnModernSystems() -> some View {
+        if #available(iOS 26.0, *) {
+            compositingGroup()
+        } else {
+            self
+        }
+    }
 }

@@ -161,7 +161,7 @@ public struct GalleryThumbnailCell: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
                 }
             }
-            .compositingGroup()
+            .backportCompositingGroupOnModernSystems()
             .clipShape(.rect(cornerRadius: 15))
             .galleryReadCover()
     }

@@ -69,6 +69,9 @@ extension LibraryClient {
                 KingfisherManager.shared.downloader.sessionConfiguration = config
                 // Each library trims its own disk cache to its limit when the app leaves the foreground or ends.
                 KingfisherManager.shared.cache.diskStorage.config.sizeLimit = kingfisherDiskSizeLimit
+                // iOS 18 backport: decode downloaded covers off the main thread, so a scrolling list on an older
+                // device does not decode each newly shown cover during the frame that first draws it.
+                KingfisherManager.shared.defaultOptions.append(.backgroundDecode)
                 SDImageCache.shared.config.maxDiskSize = sdWebImageDiskSizeLimit
 
                 let sdConfig = URLSessionConfiguration.default
