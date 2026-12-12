@@ -26,11 +26,16 @@ struct TabBarView: View {
 
     var body: some View {
         Group {
+            // iOS 18 backport: `toolbarVerticalCompressionBehavior` exists only in the iOS 27.1 SDK.
+            #if compiler(>=6.4)
             if #available(iOS 27.1, *) {
                 tabs.toolbarVerticalCompressionBehavior(.prefersToolbarItems)
             } else {
                 tabs
             }
+            #else
+            tabs
+            #endif
         }
         .privacyMask()
         .sheet(item: $store.presentationState.destination.newDawn) { greeting in

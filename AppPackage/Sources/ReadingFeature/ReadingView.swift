@@ -84,7 +84,8 @@ public struct ReadingView: View {
                 .toolbar(content: readingToolbar)
                 .toolbarTitleDisplayMode(.inline)
                 .toolbarVisibility(barVisibility, for: .navigationBar)
-                .toolbarVisibility(barVisibility, for: .statusBar)
+                // iOS 18 backport: the status bar toolbar placement is not in the iOS 26 SDK.
+                .statusBarHidden(!store.showsPanel)
                 .toolbarBackground(.hidden, for: .navigationBar)
                 // Outside captures, the home indicator follows the controls like the status bar.
                 // The system still answers a swipe from the edge when its indicator is hidden.
