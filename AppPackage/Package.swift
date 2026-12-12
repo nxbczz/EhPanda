@@ -1,4 +1,4 @@
-// swift-tools-version: 6.4
+// swift-tools-version: 6.2
 
 // reason: Package.swift is permanently exempt from file-length limits so package declarations can stay together.
 // swiftlint:disable file_length
@@ -1301,7 +1301,7 @@ let targets: [PackageDescription.Target] = [
 let package = Package(
     name: "AppPackage",
     defaultLocalization: "en",
-    platforms: [.iOS(.v27)],
+    platforms: [.iOS(.v18)],
     products: targets
         .filter({
             !$0.isTest
