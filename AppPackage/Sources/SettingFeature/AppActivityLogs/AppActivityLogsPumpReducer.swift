@@ -92,6 +92,10 @@ public struct AppActivityLogsPumpReducer: Sendable {
                         )
                     }
 
+                    // iOS 18 backport: on older devices each read of the log store kept a core busy for seconds,
+                    // which showed as dropped frames (measured on an iPad mini 5). They read it only when the app
+                    // leaves the foreground, in `pausePump`, which drains every entry since the last read.
+                    guard !BackportDevice.prefersReducedEffects else { return }
                     while !Task.isCancelled {
                         let batch = await logsClient.drainNewEntries(fileURL)
                         if !batch.isEmpty {
@@ -102,8 +106,7 @@ public struct AppActivityLogsPumpReducer: Sendable {
                             logs.withLock({ $0.append(contentsOf: batch) })
                         }
                         // A cancelled sleep throws `CancellationError`, which `.run` swallows.
-                        // iOS 18 backport: older devices read the log store less often; every batch is still drained.
-                        try await clock.sleep(for: .seconds(BackportDevice.prefersReducedEffects ? 15 : 5))
+                        try await clock.sleep(for: .seconds(5))
                     }
                 }
                 .cancellable(id: CancelID.pump)

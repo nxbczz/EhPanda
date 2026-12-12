@@ -1,3 +1,4 @@
+import Backport
 public import SwiftUI
 
 /// A horizontal stack that falls back to a vertical one as soon as its content stops fitting the
@@ -29,6 +30,8 @@ public import SwiftUI
 /// text, a flowing tag cloud — must not be measured this way at all, because no candidate
 /// containing it can ever report a fitting ideal width.
 public struct AdaptiveStack<Content: View>: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     private let hSpaceBetween: Bool
     private let hSpacing: CGFloat?
     private let hAlignment: VerticalAlignment
@@ -53,15 +56,29 @@ public struct AdaptiveStack<Content: View>: View {
     }
 
     public var body: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(alignment: hAlignment, spacing: hSpacing) {
-                if hSpaceBetween {
-                    spacedContent
-                } else {
+        if BackportDevice.prefersReducedEffects && usesHorizontalWithoutMeasuring {
+            horizontal
+        } else {
+            ViewThatFits(in: .horizontal) {
+                horizontal
+                VStack(alignment: vAlignment, spacing: vSpacing) {
                     content
                 }
             }
-            VStack(alignment: vAlignment, spacing: vSpacing) {
+        }
+    }
+
+    /// iOS 18 backport: at the default type size a regular-width layout always fits the horizontal
+    /// arrangement, so older devices skip measuring both candidates for every new list row.
+    private var usesHorizontalWithoutMeasuring: Bool {
+        horizontalSizeClass == .regular && dynamicTypeSize <= .large
+    }
+
+    private var horizontal: some View {
+        HStack(alignment: hAlignment, spacing: hSpacing) {
+            if hSpaceBetween {
+                spacedContent
+            } else {
                 content
             }
         }

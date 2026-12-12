@@ -58,6 +58,7 @@ public struct GalleryDetailCell: View {
 
 private struct GalleryDetailCellContent: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @SharedReader(.setting) private var setting: Setting
     @SharedReader(.user) private var user: User
 
@@ -85,16 +86,26 @@ private struct GalleryDetailCellContent: View {
         colorScheme == .light ? Color(uiColor: .systemGray5) : Color(uiColor: .systemGray4)
     }
 
-    var body: some View {
+    @ViewBuilder var body: some View {
+        if BackportDevice.prefersReducedEffects && !dynamicTypeSize.isAccessibilitySize {
+            // iOS 18 backport: the row width only decides stacking at accessibility sizes, so older
+            // devices skip reading it, and the second pass that reading it costs every new row.
+            paddedCoverAndText
+        } else {
+            paddedCoverAndText
+                // The row's own width, which the enclosing `List` proposes rather than derives from
+                // this content, determines when the cover and text stack vertically.
+                .onGeometryChange(for: CGFloat.self, of: \.size.width) {
+                    rowWidth = $0
+                }
+        }
+    }
+
+    private var paddedCoverAndText: some View {
         coverAndText
             .padding(.vertical, 5)
             .padding(.leading, leadingInset)
             .padding(.trailing, trailingInset)
-            // The row's own width, which the enclosing `List` proposes rather than derives from
-            // this content, determines when the cover and text stack vertically.
-            .onGeometryChange(for: CGFloat.self, of: \.size.width) {
-                rowWidth = $0
-            }
     }
 
     /// The designed row bleeds outwards into the `List`'s own row insets, which buys the text
@@ -207,24 +218,37 @@ private struct GalleryDetailCellContent: View {
     /// uploader and language are one group however they are arranged.
     @ViewBuilder private var uploaderAndLanguage: some View {
         if gallery.uploader != nil || gallery.language != nil {
-            ViewThatFits(in: .horizontal) {
-                HStack {
-                    uploaderText
+            Group {
+                // iOS 18 backport: as in `AdaptiveStack`, a regular-width row at the default size always fits
+                // the line, so older devices skip measuring both arrangements.
+                if BackportDevice.prefersReducedEffects && horizontalSizeClass == .regular
+                    && dynamicTypeSize <= .large {
+                    uploaderAndLanguageLine
+                } else {
+                    ViewThatFits(in: .horizontal) {
+                        uploaderAndLanguageLine
 
-                    Spacer()
-
-                    languageText
-                }
-                .lineLimit(1)
-
-                VStack(alignment: .leading, spacing: pairSpacing) {
-                    uploaderText
-                    languageText
+                        VStack(alignment: .leading, spacing: pairSpacing) {
+                            uploaderText
+                            languageText
+                        }
+                    }
                 }
             }
             .foregroundStyle(.secondary)
             .font(.subheadline)
         }
+    }
+
+    private var uploaderAndLanguageLine: some View {
+        HStack {
+            uploaderText
+
+            Spacer()
+
+            languageText
+        }
+        .lineLimit(1)
     }
 
     private var uploaderText: Text? {
