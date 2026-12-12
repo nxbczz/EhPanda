@@ -45,6 +45,9 @@ public struct GalleryAnchoredList<Content: View>: View {
                     tracker.endRestoration()
                 }
             }
+            .onChange(of: ids, initial: true) { _, ids in
+                tracker.orderedIDs = ids
+            }
             .onChange(of: tracker.revealID) { _, id in
                 guard let id else { return }
                 proxy.scrollTo(id)
@@ -79,16 +82,26 @@ private struct GalleryRowAnchor: ViewModifier {
     let id: String
 
     func body(content: Content) -> some View {
-        content
-            .onGeometryChange(for: CGRect.self) { geometry in
-                geometry.frame(in: .global)
-            } action: { frame in
-                tracker?.updateRow(id, frame: frame)
-            }
-            // A row scrolled out of the list stops reporting frames, so its last one must not count.
-            .onScrollVisibilityChange(threshold: 0.01) { isVisible in
-                tracker?.updateRow(id, isVisible: isVisible)
-            }
+        if BackportDevice.prefersReducedEffects {
+            // iOS 18 backport: older devices skip the per-frame global frame of every visible row, whose callbacks
+            // cost each scrolling frame on iOS 18. A row reports only entering and leaving, and the anchor is the
+            // first row in list order that is at least half shown.
+            content
+                .onScrollVisibilityChange(threshold: 0.5) { isVisible in
+                    tracker?.updateRow(id, isVisible: isVisible)
+                }
+        } else {
+            content
+                .onGeometryChange(for: CGRect.self) { geometry in
+                    geometry.frame(in: .global)
+                } action: { frame in
+                    tracker?.updateRow(id, frame: frame)
+                }
+                // A row scrolled out of the list stops reporting frames, so its last one must not count.
+                .onScrollVisibilityChange(threshold: 0.01) { isVisible in
+                    tracker?.updateRow(id, isVisible: isVisible)
+                }
+        }
     }
 }
 
@@ -117,6 +130,8 @@ final class GalleryRowAnchorTracker {
     @ObservationIgnored private var clearArea = CGRect.null
     /// Whether the list is moving, read only by the iOS 18 backport to defer anchor updates.
     @ObservationIgnored var isScrolling = false
+    /// The rows in list order, which the iOS 18 backport uses in place of row frames.
+    @ObservationIgnored var orderedIDs = [String]()
 
     init(restoring id: String?) {
         phase = id.map(Phase.awaiting) ?? .tracking
@@ -162,6 +177,10 @@ final class GalleryRowAnchorTracker {
     }
 
     private func reconcile() {
+        if BackportDevice.prefersReducedEffects {
+            reconcileByVisibility()
+            return
+        }
         guard !clearArea.isNull, !clearArea.isEmpty else { return }
         let frames = rowFrames.filter({ visibleRows.contains($0.key) })
         switch phase {
@@ -183,4 +202,15 @@ final class GalleryRowAnchorTracker {
             visibleID = id
         }
     }
+
+    /// The iOS 18 backport's anchor: the first visible row in list order. A restoration still waits for its timeout,
+    /// since without row frames it cannot tell when the anchor arrives.
+    private func reconcileByVisibility() {
+        guard case .tracking = phase else { return }
+        let id = orderedIDs.first(where: visibleRows.contains)
+        if let id, id != visibleID {
+            visibleID = id
+        }
+    }
 }
+
