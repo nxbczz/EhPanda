@@ -103,7 +103,7 @@ public struct AppActivityLogsPumpReducer: Sendable {
                         }
                         // A cancelled sleep throws `CancellationError`, which `.run` swallows.
                         // iOS 18 backport: older devices read the log store less often; every batch is still drained.
-                        try await clock.sleep(for: .seconds(BackportDevice.prefersReducedEffects ? 30 : 5))
+                        try await clock.sleep(for: .seconds(BackportDevice.prefersReducedEffects ? 15 : 5))
                     }
                 }
                 .cancellable(id: CancelID.pump)

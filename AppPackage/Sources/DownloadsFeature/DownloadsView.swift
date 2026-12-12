@@ -138,7 +138,7 @@ private extension DownloadsView {
                 .padding(.horizontal)
                 .backportScrollEdgeEffectStyle(.soft, for: .top)
             }
-            .scrollPosition(id: $store.visibleGalleryID, anchor: .top)
+            .backportScrollPosition(id: $store.visibleGalleryID, anchor: .top)
         }
     }
 

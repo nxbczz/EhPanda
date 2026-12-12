@@ -334,8 +334,6 @@ private struct DetailList: View {
 // MARK: GridList
 private struct GridList: View {
     @Binding private var scrollPositionID: String?
-    /// iOS 18 backport: the position the grid reports while it moves, handed to `scrollPositionID` when it stops.
-    @State private var liveScrollPositionID: String?
     @ScaledMetric(relativeTo: .callout) private var minCellWidth: CGFloat = 180
     /// The gap between grid rows, and the space above and below the notice. The notice is the grid's header, not a
     /// caption of the first covers, so the grid's own row gap sets it off on both sides (owner decision,
@@ -369,7 +367,6 @@ private struct GridList: View {
         scrollPositionID: Binding<String?>
     ) {
         _scrollPositionID = scrollPositionID
-        _liveScrollPositionID = State(initialValue: scrollPositionID.wrappedValue)
         self.galleries = galleries
         self.showsRating = showsRating
         self.downloadBadges = downloadBadges
@@ -406,22 +403,7 @@ private struct GridList: View {
             }
         }
         .backportScrollEdgeEffectStyle(.soft, for: .top)
-        // iOS 18 backport: older devices let the grid move its own position and pass only where it stops through
-        // the store, rather than one store action per row scrolled past.
-        .scrollPosition(
-            id: BackportDevice.prefersReducedEffects ? $liveScrollPositionID : $scrollPositionID,
-            anchor: .top
-        )
-        .onChange(of: scrollPositionID) { _, id in
-            guard BackportDevice.prefersReducedEffects, liveScrollPositionID != id else { return }
-            liveScrollPositionID = id
-        }
-        .onScrollPhaseChange { _, phase in
-            guard BackportDevice.prefersReducedEffects, !phase.isScrolling,
-                  liveScrollPositionID != scrollPositionID
-            else { return }
-            scrollPositionID = liveScrollPositionID
-        }
+        .backportScrollPosition(id: $scrollPositionID, anchor: .top)
     }
 
     private var grid: some View {

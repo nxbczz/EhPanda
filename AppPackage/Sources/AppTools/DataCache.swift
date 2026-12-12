@@ -1,4 +1,4 @@
-public import Backport
+import Backport
 import CryptoKit
 public import Dependencies
 public import Foundation
@@ -33,14 +33,16 @@ public actor DataCache {
         /// Without a limit the cache was bounded by age alone, and reading many galleries within
         /// `maxDiskAge` could fill the device. A limit of 0 still means "no size limit".
         public static let defaultDiskSizeLimit: UInt64 = 1024 * 1024 * 1024
+        /// The memory cost limit: a quarter of physical memory, or an eighth on the older devices the iOS 18
+        /// backport runs on.
+        public static var defaultMemoryCostLimit: Int {
+            Int(ProcessInfo.processInfo.physicalMemory / (BackportDevice.prefersReducedEffects ? 8 : 4))
+        }
 
         public init(
             rootURL: URL = URL.cachesDirectory
                 .appending(path: "DataCache.reading", directoryHint: .isDirectory),
-            // iOS 18 backport: an eighth of memory rather than a quarter on older, smaller-memory devices.
-            memoryCostLimit: Int = Int(
-                ProcessInfo.processInfo.physicalMemory / (BackportDevice.prefersReducedEffects ? 8 : 4)
-            ),
+            memoryCostLimit: Int = Self.defaultMemoryCostLimit,
             maxDiskAge: TimeInterval = 7 * 24 * 60 * 60,
             diskSizeLimit: UInt64 = Self.defaultDiskSizeLimit
         ) {

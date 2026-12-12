@@ -70,10 +70,14 @@ extension LibraryClient {
                 KingfisherManager.shared.downloader.sessionConfiguration = config
                 // Each library trims its own disk cache to its limit when the app leaves the foreground or ends.
                 KingfisherManager.shared.cache.diskStorage.config.sizeLimit = kingfisherDiskSizeLimit
-                // iOS 18 backport: decode downloaded covers off the main thread, so a scrolling list on an older
-                // device does not decode each newly shown cover during the frame that first draws it.
-                KingfisherManager.shared.defaultOptions.append(.backgroundDecode)
+                // iOS 18 backport: older devices decode downloaded images off the main thread, so a scrolling list
+                // does not decode each newly shown cover in the frame that first draws it, and keep a smaller memory
+                // cache. Added once, however often the image libraries are initialized.
                 if BackportDevice.prefersReducedEffects {
+                    let options = KingfisherManager.shared.defaultOptions
+                    if !options.contains(where: { if case .backgroundDecode = $0 { true } else { false } }) {
+                        KingfisherManager.shared.defaultOptions.append(.backgroundDecode)
+                    }
                     KingfisherManager.shared.cache.memoryStorage.config.totalCostLimit =
                         Int(ProcessInfo.processInfo.physicalMemory / 8)
                 }

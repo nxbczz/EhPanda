@@ -103,12 +103,7 @@ public struct GalleryCardCell: View {
         .frame(maxWidth: .infinity)
         .background {
             if showsGradient {
-                // iOS 18 backport: the Metal gradient stays still on older systems, as it does with Reduce Motion.
-                CardGradientView(
-                    colors: colors,
-                    reduceMotion: reduceMotion || BackportDevice.prefersReducedEffects,
-                    speed: animationSpeed
-                )
+                CardGradientView(colors: colors, reduceMotion: reduceMotion, speed: animationSpeed)
                     // Cross-fade the focus handoff: the gradient is inserted/removed per focus
                     // change, and a bare conditional pops — the outgoing card's gradient would
                     // vanish in a single frame. A short opacity fade softens both edges without
@@ -237,20 +232,26 @@ private struct CardGradientView: View {
     }
 
     var body: some View {
-        ColorfulView(
-            color: displayedColors.map(toned),
-            speed: .constant(reduceMotion ? 0 : speed),
-            transitionSpeed: .constant(reduceMotion ? 0 : 6),
-            animationDirector: reduceMotion ? FixedSpeckleDirector() : SpeckleAnimationRandomDirector()
-        )
-        // ColorfulX keeps the director its view was made with, so a Reduce Motion change rebuilds
-        // the view to switch between the fixed arrangement and random movement.
-        .id(reduceMotion)
-        // `initial: true` fires this at appearance time with the unchanged palette, which is what
-        // turns ColorfulX's first paint into an animated transition (see the type comment). It
-        // replaces a former `onAppear` doing the same assignment, folding both into one modifier.
-        .onChange(of: colors, initial: true) { _, newColors in
-            displayedColors = newColors
+        if BackportDevice.prefersReducedEffects {
+            // iOS 18 backport: older devices draw the card palette as a plain gradient instead of ColorfulX's
+            // animated Metal view.
+            LinearGradient(colors: colors.map(toned), startPoint: .topLeading, endPoint: .bottomTrailing)
+        } else {
+            ColorfulView(
+                color: displayedColors.map(toned),
+                speed: .constant(reduceMotion ? 0 : speed),
+                transitionSpeed: .constant(reduceMotion ? 0 : 6),
+                animationDirector: reduceMotion ? FixedSpeckleDirector() : SpeckleAnimationRandomDirector()
+            )
+            // ColorfulX keeps the director its view was made with, so a Reduce Motion change rebuilds
+            // the view to switch between the fixed arrangement and random movement.
+            .id(reduceMotion)
+            // `initial: true` fires this at appearance time with the unchanged palette, which is what
+            // turns ColorfulX's first paint into an animated transition (see the type comment). It
+            // replaces a former `onAppear` doing the same assignment, folding both into one modifier.
+            .onChange(of: colors, initial: true) { _, newColors in
+                displayedColors = newColors
+            }
         }
     }
 
