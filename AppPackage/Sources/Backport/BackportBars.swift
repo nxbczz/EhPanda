@@ -65,6 +65,21 @@ extension View {
         }
     }
 
+    /// A `safeAreaBar` that exists only to drive the iOS 26 scroll edge effect; nothing before that, where there is no
+    /// edge effect for an invisible bar to drive.
+    @ViewBuilder
+    public func backportEdgeEffectSafeAreaBar(
+        edge: VerticalEdge,
+        spacing: CGFloat? = nil,
+        @ViewBuilder content: () -> some View
+    ) -> some View {
+        if #available(iOS 26.0, *) {
+            safeAreaBar(edge: edge, spacing: spacing, content: content)
+        } else {
+            self
+        }
+    }
+
     /// `labelIconToTitleSpacing(_:)` on iOS 26 and later; the system spacing before that.
     @ViewBuilder
     public func backportLabelIconToTitleSpacing(_ spacing: CGFloat) -> some View {
@@ -91,7 +106,7 @@ extension View {
         if #available(iOS 26.0, *) {
             labelReservedIconWidth(width)
         } else {
-            frame(width: width)
+            frame(minWidth: width)
         }
     }
 }

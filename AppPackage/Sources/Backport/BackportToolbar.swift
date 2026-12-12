@@ -2,12 +2,19 @@ public import SwiftUI
 
 extension ToolbarContent {
     /// Hides the item's shared glass background on iOS 26 and later; earlier toolbars draw no such background.
-    @ToolbarContentBuilder
     public func backportSharedBackgroundHidden() -> some ToolbarContent {
+        BackportSharedBackgroundHidden(content: self)
+    }
+}
+
+private struct BackportSharedBackgroundHidden<Content: ToolbarContent>: ToolbarContent {
+    let content: Content
+
+    var body: some ToolbarContent {
         if #available(iOS 26.0, *) {
-            sharedBackgroundVisibility(.hidden)
+            content.sharedBackgroundVisibility(.hidden)
         } else {
-            self
+            content
         }
     }
 }

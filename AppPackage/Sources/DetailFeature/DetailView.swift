@@ -240,7 +240,7 @@ private extension DetailView {
         .accessibilityIdentifier(AccessibilityIdentifiers.detailView)
     }
 
-    func modalModifiers<Content: View>(@ContentBuilder content: () -> Content) -> some View {
+    func modalModifiers<Content: View>(@ViewBuilder content: () -> Content) -> some View {
         primaryModalModifiers(content: content)
             .sheet(item: $store.destination.postComment, id: \.id) { _ in
                 PostCommentView(
@@ -275,7 +275,7 @@ private extension DetailView {
             }
     }
 
-    private func primaryModalModifiers<Content: View>(@ContentBuilder content: () -> Content) -> some View {
+    private func primaryModalModifiers<Content: View>(@ViewBuilder content: () -> Content) -> some View {
         content()
             .fullScreenCover(
                 item: $store.scope(\.$destination, action: \.destination).reading,
@@ -351,7 +351,7 @@ private extension DetailView {
         store.send(.runLaunchAutomationIfNeeded)
     }
 
-    @ContentBuilder private func offlineFallbackNotice(error: AppError) -> some View {
+    @ViewBuilder private func offlineFallbackNotice(error: AppError) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Label(
                 .savedDetails,

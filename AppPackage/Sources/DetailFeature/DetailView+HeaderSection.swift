@@ -466,7 +466,7 @@ struct HeaderSection: View {
     /// of which sit flush against the detail page's own margins. Below the accessibility sizes the
     /// designed row is rendered verbatim — same padding, same `minHeight`, which keeps the header
     /// at least as tall as the cover so the section below it never rides up beside it.
-    @ContentBuilder var body: some View {
+    @ViewBuilder var body: some View {
         if dynamicTypeSize.isAccessibilitySize {
             VStack(alignment: .leading, spacing: 12) {
                 cover

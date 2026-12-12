@@ -61,6 +61,8 @@ extension ContinuedTaskScheduling {
     /// The only value that names the system scheduler, and the only code here a test cannot reach.
     static let live = Self(
         cancelAllRequests: {
+            // iOS 18 backport: this scheduler is used only for iOS 26 continued-processing requests.
+            guard #available(iOS 26.0, *) else { return }
             BGTaskScheduler.shared.cancelAllTaskRequests()
         },
         // Registration happens POST-LAUNCH, at the first session start.
@@ -110,6 +112,7 @@ extension ContinuedTaskScheduling {
             )
         },
         cancel: { identifier in
+            guard #available(iOS 26.0, *) else { return }
             BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: identifier)
         }
     )

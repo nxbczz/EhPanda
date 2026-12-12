@@ -78,7 +78,7 @@ struct ArchivesView: View {
     /// read: that is where a card stops sharing its row and grows to the height its own text needs,
     /// so it is also where the funds row and the download banner stop leaving the grid a usable
     /// share of the sheet.
-    @ContentBuilder private var sheetContent: some View {
+    @ViewBuilder private var sheetContent: some View {
         if dynamicTypeSize.isAccessibilitySize {
             scrollingColumn
         } else {
@@ -139,7 +139,7 @@ struct ArchivesView: View {
         HathArchivesView(archives: store.hathArchives, selection: $store.selectedArchive)
     }
 
-    @ContentBuilder private var funds: some View {
+    @ViewBuilder private var funds: some View {
         let placeholderValue = 100000
         let credits = store.user.credits.flatMap(Int.init)
         let galleryPoints = store.user.galleryPoints.flatMap(Int.init)
@@ -310,7 +310,7 @@ private struct HathArchiveGrid: View {
     /// accessibility threshold the card fills its (now single) column and takes the height its
     /// contents ask for, so the border always encloses what it is drawn around. Below it the
     /// designed card is used verbatim.
-    @ContentBuilder private var sizedCard: some View {
+    @ViewBuilder private var sizedCard: some View {
         if dynamicTypeSize.isAccessibilitySize {
             tintedCard
                 .padding(10)
@@ -323,7 +323,7 @@ private struct HathArchiveGrid: View {
 
     // `foregroundColor` is optional: nil means inherit the ambient tint, so
     // apply `foregroundStyle` only when a concrete color is supplied.
-    @ContentBuilder private var tintedCard: some View {
+    @ViewBuilder private var tintedCard: some View {
         let card = VStack(spacing: 10) {
             Text(archive.resolution.value)
                 .font(.title3.bold())

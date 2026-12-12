@@ -214,7 +214,7 @@ public struct GalleryThumbnailCell: View {
     /// designed one-line row into two lines is a visible change at the size this phase holds fixed;
     /// what the row does there instead — give both members the width and let them truncate — is the
     /// designed behaviour and stays it.
-    @ContentBuilder private var pageCountAndLanguageArrangement: some View {
+    @ViewBuilder private var pageCountAndLanguageArrangement: some View {
         if dynamicTypeSize <= .large {
             HStack(spacing: 10) {
                 pageCountWithFavoriteHeart
@@ -237,7 +237,7 @@ public struct GalleryThumbnailCell: View {
 
     /// A favorite's heart follows the page count (or download badge), 8 apart, in the line's own font and style
     /// (design decision, 2026-11-21). A cell that is not a favorite is exactly the page count, as before.
-    @ContentBuilder private var pageCountWithFavoriteHeart: some View {
+    @ViewBuilder private var pageCountWithFavoriteHeart: some View {
         if gallery.isFavorite {
             HStack(spacing: 8) {
                 pageCountOrDownloadBadge
@@ -248,7 +248,7 @@ public struct GalleryThumbnailCell: View {
         }
     }
 
-    @ContentBuilder private var pageCountOrDownloadBadge: some View {
+    @ViewBuilder private var pageCountOrDownloadBadge: some View {
         if let downloadBadge {
             DownloadBadgeLabel(badge: downloadBadge)
         } else {

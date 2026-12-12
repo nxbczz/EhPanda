@@ -243,7 +243,7 @@ private struct CookieRow: View {
             }
     }
 
-    @ContentBuilder private var row: some View {
+    @ViewBuilder private var row: some View {
         if dynamicTypeSize <= .large {
             HStack {
                 keyLabel

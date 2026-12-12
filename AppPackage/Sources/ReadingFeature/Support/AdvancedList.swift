@@ -77,7 +77,7 @@ where PageView: View, G: Gesture {
         id: KeyPath<Element, Int>, spacing: CGFloat, gesture: G,
         phaseChangeAction: @escaping (PagerMotion, Int) -> Void,
         settleAction: @escaping (Int?, Int) -> Void,
-        @ContentBuilder content: @escaping (Element) -> PageView
+        @ViewBuilder content: @escaping (Element) -> PageView
     ) where Data.Index == Int, Data.Element == Element {
         self.command = command
         self.generation = placement.generation

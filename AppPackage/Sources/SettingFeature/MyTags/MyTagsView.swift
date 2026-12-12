@@ -57,7 +57,7 @@ struct MyTagsView: View {
 
     /// The page in its state: Log In signed out or once the site answers as signed out (W-5 of quick 261126-wzf), the
     /// error with Open in Browser, the set's form, else loading.
-    @ContentBuilder private var content: some View {
+    @ViewBuilder private var content: some View {
         if !didLogin || store.isSessionExpired {
             NotLoginView(action: { store.send(.delegate(.pushLogin)) })
         } else if case .failed(let error) = store.loadingState {
@@ -254,7 +254,7 @@ struct MyTagsView: View {
         }
     }
 
-    @ContentBuilder private func tagRow(_ tag: MyTag, in tagSet: MyTagSet) -> some View {
+    @ViewBuilder private func tagRow(_ tag: MyTag, in tagSet: MyTagSet) -> some View {
         if store.isSelecting {
             // A plain row: edit mode selects it on a tap, and only here is it tagged, so List selection never acts
             // outside select mode (P-7). A remove still on its way shows its alert here.

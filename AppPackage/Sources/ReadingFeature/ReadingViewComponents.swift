@@ -313,7 +313,7 @@ struct ImageContainer: View {
             .foregroundStyle(.gray)
             .padding(.bottom, 30)
     }
-    @ContentBuilder private func image(url: URL?) -> some View {
+    @ViewBuilder private func image(url: URL?) -> some View {
         ByteRoutedReaderImage(
             url: url,
             slot: slot,
@@ -382,7 +382,7 @@ private struct ByteRoutedReaderImage<Placeholder: View>: View {
     let url: URL?
     let slot: PageSlot
     let isActive: Bool
-    @ContentBuilder let placeholder: (Progress?) -> Placeholder
+    @ViewBuilder let placeholder: (Progress?) -> Placeholder
     /// Called with the loaded image's size in pixels.
     let onSucceeded: (PagePixelSize) -> Void
     let onFailed: () -> Void
@@ -407,7 +407,7 @@ private struct ByteRoutedReaderImage<Placeholder: View>: View {
 
     // The loaded image takes its frame rather than this view framing its content: the placeholder takes the page's
     // frame from `UnloadedPage`, and an aspect-fitting modifier around it would size it from its ideal size instead.
-    @ContentBuilder private var content: some View {
+    @ViewBuilder private var content: some View {
         if let loaded {
             switch slot {
             case .strip:
@@ -423,7 +423,7 @@ private struct ByteRoutedReaderImage<Placeholder: View>: View {
 
     /// The loaded image, animated or still, which SwiftUI's `scaledToFit()` and `StripPageFrame` frame as one view, so
     /// that no modifier an image view declares under the same name takes the call.
-    @ContentBuilder private func loadedImage(_ representation: LoadedReaderImage.Representation) -> some View {
+    @ViewBuilder private func loadedImage(_ representation: LoadedReaderImage.Representation) -> some View {
         switch representation {
         case .animated(let data):
             AnimatedImage(data: data, isAnimating: .constant(isActive)).resizable()

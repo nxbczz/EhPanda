@@ -163,7 +163,7 @@ public struct QuickSearchView: View {
             }
         }
     }
-    @ContentBuilder private func editSavedSearchView(for kind: QuickSearchReducer.SavedSearchEditKind) -> some View {
+    @ViewBuilder private func editSavedSearchView(for kind: QuickSearchReducer.SavedSearchEditKind) -> some View {
         EditSavedSearchView(
             title: kind == .new
                 ? .newSavedSearch

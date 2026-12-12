@@ -80,7 +80,7 @@ struct SearchView: View {
         .navigationTitle(store.lastKeyword)
     }
 
-    @ContentBuilder private func toolbar() -> some ToolbarContent {
+    @ToolbarContentBuilder private func toolbar() -> some ToolbarContent {
         ToolbarItem(placement: .topBarTrailing) {
             GalleryLayoutPicker(scope: .search)
         }

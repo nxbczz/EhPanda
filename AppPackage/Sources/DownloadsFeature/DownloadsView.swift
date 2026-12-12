@@ -81,7 +81,7 @@ public struct DownloadsView: View {
 
 // MARK: Subviews
 private extension DownloadsView {
-    @ContentBuilder private var downloadsList: some View {
+    @ViewBuilder private var downloadsList: some View {
         switch store.loadingState {
         case .loading where store.downloads.isEmpty:
             LoadingView()
@@ -105,7 +105,7 @@ private extension DownloadsView {
         }
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private func downloadContent(for displayMode: GalleryListDisplayMode) -> some View {
         switch displayMode {
         case .row:
@@ -165,7 +165,7 @@ private extension DownloadsView {
         focusedRowID = inspectorOriginID
     }
 
-    @ContentBuilder private var emptyStateView: some View {
+    @ViewBuilder private var emptyStateView: some View {
         if store.downloads.isEmpty {
             ContentUnavailableView {
                 Label(.downloadsEmptyTitle, systemSymbol: .squareAndArrowDown)
@@ -187,7 +187,7 @@ private extension DownloadsView {
         }
     }
 
-    @ContentBuilder private func toolbar() -> some ToolbarContent {
+    @ToolbarContentBuilder private func toolbar() -> some ToolbarContent {
         ToolbarItemGroup(placement: .topBarTrailing) {
             GalleryLayoutPicker(scope: .downloads)
                 .disabled(hasArmedConfirmation)

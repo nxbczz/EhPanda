@@ -1,6 +1,7 @@
 import AppComponents
 import AppModels
 import AppTools
+import Backport
 import ComposableArchitecture
 import Resources
 import SwiftUI
@@ -310,7 +311,7 @@ struct ValuePicker: View {
     }
 
     var body: some View {
-        LabeledContent(title) {
+        LabeledContent(backport: title) {
             Text(String(Int(draft)) + unit)
                 .foregroundStyle(.tint)
         }
@@ -472,7 +473,7 @@ struct DraftTextField: View {
 struct EhSettingPickerStyle: ViewModifier {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-    @ContentBuilder
+    @ViewBuilder
     func body(content: Content) -> some View {
         if dynamicTypeSize <= .large {
             content.pickerStyle(.menu).cellRowHover()

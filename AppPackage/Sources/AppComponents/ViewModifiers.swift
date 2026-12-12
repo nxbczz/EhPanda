@@ -25,7 +25,7 @@ public struct PrivacyMaskModifier: ViewModifier {
 }
 
 extension View {
-    @ContentBuilder public func withHorizontalSpacing(width: CGFloat = 8, height: CGFloat? = nil) -> some View {
+    @ViewBuilder public func withHorizontalSpacing(width: CGFloat = 8, height: CGFloat? = nil) -> some View {
         Color.clear.frame(width: width, height: height)
         self
         Color.clear.frame(width: width, height: height)

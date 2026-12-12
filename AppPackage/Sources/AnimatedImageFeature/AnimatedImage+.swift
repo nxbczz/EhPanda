@@ -169,7 +169,7 @@ extension Data {
 
                 if Self.matches(ImageDataSignature.webPExtended, in: bytes, at: chunkTypeOffset) {
                     guard chunkSize >= 1 else { return false }
-                    return bytes.load(fromByteOffset: chunkDataOffset, as: UInt8.self) & 0x02 != 0
+                    return (Self.byte(bytes, at: chunkDataOffset) ?? 0) & 0x02 != 0
                 }
                 if Self.matches(ImageDataSignature.webPAnimation, in: bytes, at: chunkTypeOffset) {
                     return true

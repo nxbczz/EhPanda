@@ -445,7 +445,7 @@ extension CommentsView {
             .foregroundStyle(.secondary)
         }
 
-        @ContentBuilder private func generateWebImages(
+        @ViewBuilder private func generateWebImages(
             imgURL: URL?, secondImgURL: URL?,
             link: URL?, secondLink: URL?
         ) -> some View {
@@ -476,7 +476,7 @@ extension CommentsView {
                 }
             }
         }
-        @ContentBuilder func imageContainer(
+        @ViewBuilder func imageContainer(
             url: URL, widthFactor: Double, action: (() -> Void)? = nil
         ) -> some View {
             let image = KFImage(url)

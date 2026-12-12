@@ -78,7 +78,7 @@ struct MyTagRow: View {
         return parts.compactMap(\.self).formatted(.list(type: .and, width: .narrow))
     }
 
-    @ContentBuilder private var dot: some View {
+    @ViewBuilder private var dot: some View {
         if let color {
             Circle()
                 .fill(color.color)

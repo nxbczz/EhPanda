@@ -278,7 +278,7 @@ private extension DownloadedGallery {
 }
 
 private extension View {
-    @ContentBuilder
+    @ViewBuilder
     func disabledActionForegroundStyle(_ isDisabled: Bool) -> some View {
         if isDisabled {
             foregroundStyle(.secondary)

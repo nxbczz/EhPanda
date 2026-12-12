@@ -64,7 +64,7 @@ struct WatchedView: View {
         .navigationTitle(.watched)
     }
 
-    @ContentBuilder private var content: some View {
+    @ViewBuilder private var content: some View {
         if didLogin {
             GalleryList(
                 displayMode: store.setting.galleryListPresentation[.watched],
@@ -90,7 +90,7 @@ struct WatchedView: View {
         }
     }
 
-    @ContentBuilder private func toolbar() -> some ToolbarContent {
+    @ToolbarContentBuilder private func toolbar() -> some ToolbarContent {
         ToolbarItem(placement: .topBarTrailing) {
             GalleryLayoutPicker(scope: .watched)
         }

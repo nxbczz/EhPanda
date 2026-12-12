@@ -49,7 +49,7 @@ struct ToastMessageView: View {
         .accessibilityIdentifier(AccessibilityIdentifiers.toastMessage)
     }
 
-    @ContentBuilder
+    @ViewBuilder
     private var icon: some View {
         switch content.icon {
         case .loading:

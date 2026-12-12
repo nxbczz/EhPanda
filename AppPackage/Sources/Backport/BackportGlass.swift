@@ -61,6 +61,8 @@ extension View {
     public func backportGlassButtonStyle(_ glass: BackportGlass = .regular) -> some View {
         if #available(iOS 26.0, *) {
             buttonStyle(.glass(glass.native))
+        } else if glass.variant == .clear {
+            buttonStyle(.borderless)
         } else {
             buttonStyle(.bordered)
         }

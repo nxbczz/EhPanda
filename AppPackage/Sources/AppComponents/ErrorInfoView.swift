@@ -60,21 +60,21 @@ public struct ErrorInfoView: View {
                             context.sorted(by: { $0.key.rawValue < $1.key.rawValue }),
                             id: \.key
                         ) { key, value in
-                            LabeledContent(key.label, value: value.displayValue)
+                            LabeledContent(backport: key.label, value: value.displayValue)
                         }
                     }
                 }
                 Section(.errorInfoEnvironment) {
                     LabeledContent(
-                        .errorInfoAppVersion,
+                        backport: .errorInfoAppVersion,
                         value: "\(AppInfo.version) (\(AppInfo.build))"
                     )
                     LabeledContent(
-                        .errorInfoDevice,
+                        backport: .errorInfoDevice,
                         value: deviceName
                     )
                     LabeledContent(
-                        .errorInfoOS,
+                        backport: .errorInfoOS,
                         value: ProcessInfo.processInfo.operatingSystemVersionString
                     )
                 }

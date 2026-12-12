@@ -33,6 +33,8 @@ public struct WindowDeviceObservation: UIViewRepresentable {
             registerForTraitChanges([UITraitUserInterfaceIdiom.self]) { (view: DeviceView, _: UITraitCollection) in
                 view.reportState()
             }
+            // iOS 18 backport: `UIHingeInteraction` exists only in the iOS 27.1 SDK.
+            #if compiler(>=6.4)
             if #available(iOS 27.1, *) {
                 addInteraction(UIHingeInteraction { [weak self] _, update in
                     // A nil hinge also marks removal from the observing hierarchy, not a different device.
@@ -46,6 +48,7 @@ public struct WindowDeviceObservation: UIViewRepresentable {
                     reportState()
                 })
             }
+            #endif
         }
 
         @available(*, unavailable)

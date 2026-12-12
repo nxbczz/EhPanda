@@ -85,7 +85,7 @@ struct DescriptionSection: View {
     /// it. At the default size the scaled floor is its literal 80, the cap cannot bind — it only
     /// could on a container narrower than 89 pt — and the content is shorter than the pin, so the
     /// strip renders exactly as designed, which is what default-size parity requires.
-    @ContentBuilder var body: some View {
+    @ViewBuilder var body: some View {
         if dynamicTypeSize <= .large {
             strip.frame(height: rowHeight)
         } else {
@@ -125,7 +125,7 @@ struct DescriptionSection: View {
         .interactiveIconHover()
     }
 
-    @ContentBuilder private func item(for info: DescScrollInfo) -> some View {
+    @ViewBuilder private func item(for info: DescScrollInfo) -> some View {
         if info.isRating {
             DescScrollRatingItem(title: info.title, rating: info.rating)
         } else {
@@ -326,7 +326,7 @@ struct ActionSection: View {
         .padding(.horizontal)
     }
 
-    @ContentBuilder private var actionButtons: some View {
+    @ViewBuilder private var actionButtons: some View {
         Group {
             Button(action: showUserRatingAction) {
                 Label {
@@ -475,7 +475,7 @@ extension TagsSection {
         /// The 8pt gap is deliberately narrower than the 14pt of air inside the chip: the chip and
         /// its children are one group, and the gap has to read as smaller than the space separating
         /// this row from the next one.
-        @ContentBuilder var body: some View {
+        @ViewBuilder var body: some View {
             if dynamicTypeSize.isAccessibilitySize {
                 VStack(alignment: .leading, spacing: 8) {
                     namespaceChip
@@ -504,7 +504,7 @@ extension TagsSection {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func tagContentView(content: GalleryTag.Content) -> some View {
             let translation = translateAction(content.rawNamespace + content.text).translation
             Button {
@@ -531,7 +531,7 @@ extension TagsSection {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func tagContextMenu(
             content: GalleryTag.Content,
             translation: TagTranslation?
@@ -555,7 +555,7 @@ extension TagsSection {
         /// The tag's My Tags item, after the shipped items (design approved 2026-11-22): Remove from My Tags for a tag
         /// the tag set last chosen on My Tags holds, which removes it at once; otherwise Add to My Tags, which opens
         /// Add Tag with the tag filled in.
-        @ContentBuilder
+        @ViewBuilder
         private func myTagsItem(content: GalleryTag.Content, tagSet: MyTagSet) -> some View {
             let name = content.myTagsName
             if let myTag = tagSet.tags.first(where: { $0.name == name }) {
@@ -573,7 +573,7 @@ extension TagsSection {
             }
         }
 
-        @ContentBuilder
+        @ViewBuilder
         private func tagVoteButtons(content: GalleryTag.Content) -> some View {
             if content.isVotedUp || content.isVotedDown {
                 Button {

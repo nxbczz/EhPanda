@@ -10,32 +10,35 @@ extension DownloadCoordinator {
         gid: String,
         generation: Int? = nil
     ) async {
-        defer {
-            // Ahead of the retirement on purpose: the write-back is gated on the run's measurement
-            // still standing with page debt outstanding, which the retirement is about to remove.
-            writeBackInterruptedRunProgress(gid: gid, generation: generation)
-            // Ahead of the ownership clear on purpose: `retireRunProgressBasis` asks whether a
-            // DIFFERENT live run owns this gallery's slot, and `finishActiveTaskIfOwned` nils both
-            // halves of that ownership, so reading it afterwards would make every owning run look
-            // superseded and retire nothing.
-            let withdrewMeasurement = retireRunProgressBasis(gid: gid, generation: generation)
-            let publishedOnExit = finishActiveTaskIfOwned(
-                gid: gid,
-                generation: generation,
-                schedulesNext: true
-            )
-            // The row's overlay is retired with the run (D-SSOT-10), so the record's own reading has
-            // to be published once it is gone. An OWNING exit already publishes, inside
-            // `finishActiveTaskIfOwned`'s task. A non-owning one does not — `pause`, `delete`, D-11's
-            // expiration sweep and Download Now's interrupt each null the active slot while the run
-            // they interrupt is still executing — so without this the paused row would keep the run's
-            // reading until some unrelated publish came along, which for the refusal family means a
-            // row showing k-of-N over a record that reads N-of-N.
-            if withdrewMeasurement && !publishedOnExit {
-                await notifyObservers()
-            }
+        await processDownloadRun(gid: gid, generation: generation)
+        // iOS 18 backport: this ran in a `defer`, which cannot `await` before Swift 6.4. Every exit of the run
+        // returns here, so it still runs exactly once after the run, as the `defer` did.
+        // Ahead of the retirement on purpose: the write-back is gated on the run's measurement
+        // still standing with page debt outstanding, which the retirement is about to remove.
+        writeBackInterruptedRunProgress(gid: gid, generation: generation)
+        // Ahead of the ownership clear on purpose: `retireRunProgressBasis` asks whether a
+        // DIFFERENT live run owns this gallery's slot, and `finishActiveTaskIfOwned` nils both
+        // halves of that ownership, so reading it afterwards would make every owning run look
+        // superseded and retire nothing.
+        let withdrewMeasurement = retireRunProgressBasis(gid: gid, generation: generation)
+        let publishedOnExit = finishActiveTaskIfOwned(
+            gid: gid,
+            generation: generation,
+            schedulesNext: true
+        )
+        // The row's overlay is retired with the run (D-SSOT-10), so the record's own reading has
+        // to be published once it is gone. An OWNING exit already publishes, inside
+        // `finishActiveTaskIfOwned`'s task. A non-owning one does not — `pause`, `delete`, D-11's
+        // expiration sweep and Download Now's interrupt each null the active slot while the run
+        // they interrupt is still executing — so without this the paused row would keep the run's
+        // reading until some unrelated publish came along, which for the refusal family means a
+        // row showing k-of-N over a record that reads N-of-N.
+        if withdrewMeasurement && !publishedOnExit {
+            await notifyObservers()
         }
+    }
 
+    private func processDownloadRun(gid: String, generation: Int?) async {
         guard let download = await fetchDownload(gid: gid) else {
             return
         }

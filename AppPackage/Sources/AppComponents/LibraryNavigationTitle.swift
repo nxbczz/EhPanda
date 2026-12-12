@@ -18,7 +18,6 @@ public struct LibraryNavigationTitle: ViewModifier {
             .backportNavigationSubtitle(menu.map({ String(localized: $0.sourceTitle) }) ?? "")
             .toolbarTitleDisplayMode(menu == nil ? .inlineLarge : .inline)
             .toolbarRole(menu == nil ? .automatic : .browser)
-            .toolbarMinimizationBehavior(menu == nil ? .automatic : .never, for: .navigationBar)
             .toolbar {
                 if let menu {
                     ToolbarItem(placement: .title) {

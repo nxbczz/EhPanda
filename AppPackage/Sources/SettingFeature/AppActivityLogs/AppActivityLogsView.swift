@@ -56,7 +56,7 @@ struct AppActivityLogsView: View {
         }
     }
 
-    @ContentBuilder
+    @ToolbarContentBuilder
     private func toolbar() -> some ToolbarContent {
         ToolbarItem(placement: .topBarTrailing) {
             Menu {
@@ -90,7 +90,7 @@ struct AppActivityLogsView: View {
     /// the day a run belongs to is still spelled out by the sectioned list behind **More Logs**,
     /// which is the surface for browsing every run rather than the five most recent. The labels stay
     /// on the pickers because they are what VoiceOver announces for the control.
-    @ContentBuilder
+    @ViewBuilder
     private var runMenu: some View {
         runPicker(title: Text(.appActivityLogsViewCurrent)) {
             Text(runLabel(store.currentRun))
@@ -118,7 +118,7 @@ struct AppActivityLogsView: View {
 
     private func runPicker<Content: View>(
         title: Text,
-        @ContentBuilder content: () -> Content
+        @ViewBuilder content: () -> Content
     ) -> some View {
         Picker(
             selection: $store.selectedRun.sending(\.selectRun),

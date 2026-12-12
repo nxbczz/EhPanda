@@ -77,7 +77,6 @@ public struct ReadingView: View {
                 .backportScrollEdgeEffectHidden(!store.showsPanel, for: .bottom)
                 .toolbar(content: readingToolbar)
                 .toolbarTitleDisplayMode(.inline)
-                .toolbarMinimizationBehavior(.never, for: .navigationBar)
                 .toolbarVisibility(store.showsPanel ? .visible : .hidden, for: .navigationBar)
                 .toolbarVisibility(store.showsPanel ? .visible : .hidden, for: .statusBar)
                 .toolbarBackground(.hidden, for: .navigationBar)
@@ -173,7 +172,7 @@ public struct ReadingView: View {
         )
     }
 
-    @ContentBuilder
+    @ViewBuilder
     var content: some View {
         VStack {
             // The pager is built only once the reading area is measured, so its first layout already
@@ -224,7 +223,7 @@ public struct ReadingView: View {
         // navigation bar gives the top; `.scrollEdgeEffectHidden` drops it with the panel. The
         // pages above already ignore the safe area, so the bar's inset never reaches them: pager
         // frames, paging snaps and the vertical list's center anchor keep their geometry.
-        .backportSafeAreaBar(edge: .bottom, spacing: 0) {
+        .backportEdgeEffectSafeAreaBar(edge: .bottom, spacing: 0) {
             // The bar waits for a reading area. While the reader is presented it is offered no size,
             // and the bar's padding and height alone made it measure 32 by 118 pt, which seeded the
             // vertical list at that width: the pages built above the resume page kept the heights
@@ -277,7 +276,7 @@ public struct ReadingView: View {
 
     /// The pager of the current generation: built anew, on the page the reader names, whenever the generation
     /// changes (`ReaderPosition.pagerRebuilt()`).
-    @ContentBuilder
+    @ViewBuilder
     private var pages: some View {
         let placement = store.position.placement
         Group {
@@ -331,8 +330,8 @@ public struct ReadingView: View {
         .scrollDisabled(gestureHandler.scale != 1)
     }
 
-    @ContentBuilder
-    private func changeTriggers<Content: View>(@ContentBuilder content: () -> Content) -> some View {
+    @ViewBuilder
+    private func changeTriggers<Content: View>(@ViewBuilder content: () -> Content) -> some View {
         pageAndAutoPlayTriggers(content: content)
             // LiveText
             .onChange(of: liveTextHandler.enablesLiveText) { _, newValue in
@@ -354,8 +353,8 @@ public struct ReadingView: View {
             }
     }
 
-    @ContentBuilder
-    private func pageAndAutoPlayTriggers<Content: View>(@ContentBuilder content: () -> Content) -> some View {
+    @ViewBuilder
+    private func pageAndAutoPlayTriggers<Content: View>(@ViewBuilder content: () -> Content) -> some View {
         content()
             // Page: a change of direction or of the positions laid out builds a new pager.
             .onChange(
@@ -391,7 +390,7 @@ public struct ReadingView: View {
             }
     }
 
-    @ContentBuilder private func imageStack(index: Int) -> some View {
+    @ViewBuilder private func imageStack(index: Int) -> some View {
         let setting = store.readingSetting
         let imageStackConfig = store.state.imageContainerConfigs(
             index: index,
@@ -569,7 +568,7 @@ private struct HorizontalPager<PageView: View>: View {
         placement: PagerCommand, command: IssuedPagerCommand?, positions: [Int],
         positionOfPage: @escaping (Int) -> Int, pageAtPosition: @escaping (Int) -> Int, isReversed: Bool,
         phaseChangeAction: @escaping (PagerMotion, Int) -> Void, settleAction: @escaping (Int?, Int) -> Void,
-        @ContentBuilder content: @escaping (Int) -> PageView
+        @ViewBuilder content: @escaping (Int) -> PageView
     ) {
         generation = placement.generation
         self.command = command
@@ -589,7 +588,7 @@ private struct HorizontalPager<PageView: View>: View {
                 // `enumerated()` rather than indexing by position: `\.offset` is the identical
                 // 0-based position id the `indices` form produced, so the scroll ids are unchanged,
                 // and the page is read as an element instead of through an unguarded subscript.
-                ForEach(positions.enumerated(), id: \.offset) { _, page in
+                ForEach(Array(positions.enumerated()), id: \.offset) { _, page in
                     content(page)
                         .containerRelativeFrame(.horizontal)
                         // Pages re-normalize to LTR: `imageContainerConfigs` already swaps the

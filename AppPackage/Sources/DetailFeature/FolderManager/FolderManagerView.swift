@@ -66,7 +66,7 @@ public struct FolderManagerView: View {
         }
     }
 
-    @ContentBuilder private var stateOverlay: some View {
+    @ViewBuilder private var stateOverlay: some View {
         switch store.loadingState {
         case .loading where store.folders.isEmpty:
             LoadingView()
@@ -94,7 +94,7 @@ public struct FolderManagerView: View {
         .labelStyle(FolderRowLabelStyle())
     }
 
-    @ContentBuilder private func folderRow(_ folder: String) -> some View {
+    @ViewBuilder private func folderRow(_ folder: String) -> some View {
         if store.editingField == .renameFolder(folder) {
             Label {
                 editingTextField(.renameFolder(folder))

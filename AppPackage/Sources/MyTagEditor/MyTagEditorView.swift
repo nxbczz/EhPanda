@@ -64,7 +64,7 @@ public struct MyTagEditorView: View {
             }
             .pickerStyle(.segmented)
             .labelsHidden()
-            LabeledContent(.myTagsTag) {
+            LabeledContent(backport: .myTagsTag) {
                 if store.isNameEditable {
                     TextField(text: $store.name, prompt: Text(.myTagsTagPrompt)) {
                         Text(.myTagsTag)
@@ -135,7 +135,7 @@ public struct MyTagEditorView: View {
     /// stop at the ends of the site's range (G-3 of quick 261126-wzg).
     private var weightSection: some View {
         Section {
-            LabeledContent(.myTagsWeight) {
+            LabeledContent(backport: .myTagsWeight) {
                 HStack(spacing: 12) {
                     TextField(text: $store.weightText, prompt: Text(0, format: .number)) {
                         Text(.myTagsWeight)

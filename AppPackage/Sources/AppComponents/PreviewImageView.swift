@@ -52,7 +52,7 @@ private struct LocalPreviewImageView<Placeholder: View>: View {
     init(
         fileURL: URL,
         maxPixelSize: CGFloat,
-        @ContentBuilder placeholder: () -> Placeholder
+        @ViewBuilder placeholder: () -> Placeholder
     ) {
         self.fileURL = fileURL
         self.maxPixelSize = maxPixelSize

@@ -80,7 +80,7 @@ public struct FavoritesView: View {
         }
     }
 
-    @ContentBuilder private var content: some View {
+    @ViewBuilder private var content: some View {
         if didLogin {
             GalleryList(
                 displayMode: store.setting.galleryListPresentation[.favorites],
@@ -125,7 +125,7 @@ public struct FavoritesView: View {
         .allowsHitTesting(false)
     }
 
-    @ContentBuilder private func toolbar() -> some ToolbarContent {
+    @ToolbarContentBuilder private func toolbar() -> some ToolbarContent {
         ToolbarItem(placement: .topBarTrailing) {
             GalleryLayoutPicker(scope: .favorites)
         }

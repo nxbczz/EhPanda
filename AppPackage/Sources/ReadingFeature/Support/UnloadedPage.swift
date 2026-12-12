@@ -28,7 +28,7 @@ struct UnloadedPage<Content: View>: View {
     private let content: Content
 
     /// - Parameter pageSize: The page's size in pixels as far as the reader knows it, `nil` when it knows none.
-    init(slot: PageSlot, pageSize: PagePixelSize?, backgroundColor: Color, @ContentBuilder content: () -> Content) {
+    init(slot: PageSlot, pageSize: PagePixelSize?, backgroundColor: Color, @ViewBuilder content: () -> Content) {
         self.slot = slot
         self.pageSize = pageSize
         self.backgroundColor = backgroundColor

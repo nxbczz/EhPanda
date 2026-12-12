@@ -14,7 +14,7 @@ where TagCell: View, Element: Equatable & Identifiable, ID == Element.ID {
 
     public init<Data: RandomAccessCollection>(
         data: Data, id: KeyPath<Element, ID> = \Element.id, spacing: Double = 4,
-        @ContentBuilder content: @escaping (Element) -> TagCell
+        @ViewBuilder content: @escaping (Element) -> TagCell
     ) where Data.Index == Int, Data.Element == Element {
         self.data = .init(data)
         self.id = id
@@ -72,7 +72,7 @@ public struct TagCloudCell: View {
     /// symbol wraps and truncates with it: `eye` watched, `eye.slash` hidden, `tag` otherwise, in the tag's colour as
     /// the user picked it, else the label's. The chip keeps its own colours. VoiceOver reads the label and then a
     /// watched or hidden tag's state, never the symbol (port of PR 462 item 10, design approved 2026-11-22).
-    @ContentBuilder private var label: some View {
+    @ViewBuilder private var label: some View {
         let title = showsImages ? text : text.emojisRipped
         if let myTag {
             let marked = Text(Self.markedKey(title, symbol: Self.symbol(of: myTag))).accessibilityLabel(title)

@@ -64,7 +64,7 @@ public struct SettingView: View {
     private static let softBottomEdgeClearance: CGFloat = 16
 
     // MARK: Destinations
-    @ContentBuilder
+    @ViewBuilder
     private func destination(_ pathStore: StoreOf<SettingPath>) -> some View {
         switch pathStore.case {
         case .account(let accountStore):

@@ -41,9 +41,15 @@ public extension View {
                         return
                     }
                     // Readiness classifies a model failure; it is never polled or used as a barrier.
-                    // iOS 18 backport: readiness is iOS 26 API; earlier systems report the failure as is.
                     if #available(iOS 26.0, *) {
                         guard await session.isReady else {
+                            await translator.modelsUnavailable(in: work.id, with: error)
+                            return
+                        }
+                    } else {
+                        // iOS 18 backport: session readiness is iOS 26 API, so the pair's installed models are
+                        // checked instead. A failure without them must defer the pair rather than fail every page.
+                        guard await backportModelsInstalled(for: translator.configuration) else {
                             await translator.modelsUnavailable(in: work.id, with: error)
                             return
                         }
@@ -56,4 +62,10 @@ public extension View {
             await translator.sessionEnded(work.id)
         }
     }
+}
+
+/// Whether the configured pair's translation models are installed, as iOS 18 can tell without a session's readiness.
+private func backportModelsInstalled(for configuration: TranslationSession.Configuration?) async -> Bool {
+    guard let source = configuration?.source else { return false }
+    return await LanguageAvailability().status(from: source, to: configuration?.target) == .installed
 }

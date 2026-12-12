@@ -86,7 +86,7 @@ public struct SearchRootView: View {
         .backportScrollEdgeEffectStyle(tabBarPlacement == .bottomBar ? .soft : .automatic, for: .bottom)
     }
 
-    @ContentBuilder private func toolbar() -> some ToolbarContent {
+    @ToolbarContentBuilder private func toolbar() -> some ToolbarContent {
         ToolbarItem(placement: .topBarTrailing) {
             QuickSearchButton {
                 store.send(.quickSearchButtonTapped)
