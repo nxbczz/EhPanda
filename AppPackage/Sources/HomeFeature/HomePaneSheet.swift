@@ -75,10 +75,18 @@ struct HomePaneSheet<Item: Identifiable, Sheet: View>: UIViewControllerRepresent
             guard let sheet = controller.sheetPresentationController else { return }
             if presentation.usesSplitLayout {
                 let side = presentation.side(item)
-                sheet.preferredPlacement = side.placement(layoutDirection: layoutDirection)
+                #if compiler(>=6.4)
+                if #available(iOS 27.0, *) {
+                    sheet.preferredPlacement = side.placement(layoutDirection: layoutDirection)
+                }
+                #endif
                 controller.configure(side: side, viewport: presentation.viewport)
             } else {
-                sheet.preferredPlacement = .automatic
+                #if compiler(>=6.4)
+                if #available(iOS 27.0, *) {
+                    sheet.preferredPlacement = .automatic
+                }
+                #endif
                 controller.configure(side: nil, viewport: presentation.viewport)
             }
         }

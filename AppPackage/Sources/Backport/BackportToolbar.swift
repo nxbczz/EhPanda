@@ -1,3 +1,4 @@
+import SFSafeSymbols
 public import SwiftUI
 
 extension ToolbarContent {
@@ -37,3 +38,27 @@ public struct BackportFlexibleToolbarSpacer: ToolbarContent {
         }
     }
 }
+
+/// The iOS 27 `ToolbarOverflowMenu`, which the iOS 26 SDK lacks: a trailing "More" menu holding the same actions.
+public struct BackportToolbarOverflowMenu<Content: View>: ToolbarContent {
+    private let content: Content
+
+    public init(@ViewBuilder content: () -> Content) {
+        self.content = content()
+    }
+
+    public var body: some ToolbarContent {
+        ToolbarItem(placement: .topBarTrailing) {
+            Menu {
+                content
+            } label: {
+                Label {
+                    Text("More", bundle: .module)
+                } icon: {
+                    Image(systemSymbol: .ellipsisCircle)
+                }
+            }
+        }
+    }
+}
+

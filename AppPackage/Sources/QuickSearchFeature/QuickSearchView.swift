@@ -206,7 +206,7 @@ extension QuickSearchView {
         var body: some View {
             Form {
                 Section(.name) {
-                    TextField(.optionalPlaceholder, text: $savedSearch.name)
+                    TextField(backport: .optionalPlaceholder, text: $savedSearch.name)
                         .submitLabel(.next).focused(focusedField, equals: .name)
                 }
                 Section(.searchTerms) {

@@ -55,17 +55,29 @@ struct AboutView: View {
         .backportScrollEdgeEffectStyle(.soft, for: .top)
         .navigationTitle(.ehPanda)
         .toolbar {
-            ToolbarItem(placement: .largeSubtitle) {
-                VStack(alignment: .leading) {
-                    Text(.Constant.copyright)
-                    Text(version)
+            // iOS 18 backport: the large subtitle placement arrives in iOS 26; earlier systems show the lines in
+            // the bottom bar.
+            if #available(iOS 26.0, *) {
+                ToolbarItem(placement: .largeSubtitle) {
+                    copyrightAndVersion
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .foregroundStyle(.gray)
-                .font(.caption2.bold())
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.vertical, 4)
+            } else {
+                ToolbarItem(placement: .bottomBar) {
+                    copyrightAndVersion
+                }
             }
         }
+    }
+
+    private var copyrightAndVersion: some View {
+        VStack(alignment: .leading) {
+            Text(.Constant.copyright)
+            Text(version)
+        }
+        .foregroundStyle(.gray)
+        .font(.caption2.bold())
+        .padding(.vertical, 4)
     }
 
     // MARK: Code level contributors

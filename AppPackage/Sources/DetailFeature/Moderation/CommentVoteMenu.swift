@@ -86,11 +86,21 @@ extension CommentVoteSlot {
     }
 
     var symbol: SFSymbol {
+        // iOS 18 backport: the slashed thumbs arrive in iOS 18.1; iOS 18.0 shows the filled thumb instead.
         switch (direction, isWithdraw) {
-        case (.upVote, false): .handThumbsup
-        case (.upVote, true): .handThumbsupSlash
-        case (.downVote, false): .handThumbsdown
-        case (.downVote, true): .handThumbsdownSlash
+        case (.upVote, false):
+            return .handThumbsup
+
+        case (.upVote, true):
+            guard #available(iOS 18.1, *) else { return .handThumbsupFill }
+            return .handThumbsupSlash
+
+        case (.downVote, false):
+            return .handThumbsdown
+
+        case (.downVote, true):
+            guard #available(iOS 18.1, *) else { return .handThumbsdownFill }
+            return .handThumbsdownSlash
         }
     }
 }

@@ -25,6 +25,9 @@ public final class LiveTextTranslator {
     var configuration: TranslationSession.Configuration? {
         session == nil ? nil : lastConfiguration
     }
+    /// iOS 18 backport: the configured languages, which unlike the configuration may leave the main actor.
+    var configuredSourceLanguage: Locale.Language? { configuration?.source }
+    var configuredTargetLanguage: Locale.Language? { configuration?.target }
 
     private enum PageState {
         case inProgress

@@ -87,7 +87,7 @@ struct ReadingToolbar: ToolbarContent {
         ToolbarItem(placement: .topBarTrailing) {
             AutoPlayMenu(handler: autoPlayHandler)
         }
-        ToolbarOverflowMenu {
+        BackportToolbarOverflowMenu {
             Button(action: retryAllFailedImagesAction) {
                 Label(.retryAllFailedImages, systemSymbol: .exclamationmarkArrowTrianglehead2ClockwiseRotate90)
             }

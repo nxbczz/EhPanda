@@ -111,7 +111,12 @@ struct AppActivityLogsView: View {
             Button {
                 isRunPickerPresented = true
             } label: {
-                Label(.appActivityLogsViewMoreLogs, systemSymbol: .ellipsisCalendar)
+                // iOS 18 backport: `ellipsis.calendar` arrives in iOS 26.
+                if #available(iOS 26.0, *) {
+                    Label(.appActivityLogsViewMoreLogs, systemSymbol: .ellipsisCalendar)
+                } else {
+                    Label(.appActivityLogsViewMoreLogs, systemSymbol: .calendar)
+                }
             }
         }
     }

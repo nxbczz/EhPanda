@@ -1,6 +1,7 @@
 import AppComponents
 import AppModels
 import AppTools
+import Backport
 import ComposableArchitecture
 import FiltersFeature
 import GalleryListComponents
@@ -67,7 +68,7 @@ struct DetailSearchView: View {
     }
 
     private func toolbar() -> some ToolbarContent {
-        ToolbarOverflowMenu {
+        BackportToolbarOverflowMenu {
             GalleryLayoutPicker(scope: .search)
             FiltersButton {
                 store.send(.filtersButtonTapped)

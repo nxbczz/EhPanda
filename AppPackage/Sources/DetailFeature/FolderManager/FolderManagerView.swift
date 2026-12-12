@@ -110,7 +110,7 @@ public struct FolderManagerView: View {
 
     private func editingTextField(_ field: FolderManagerReducer.EditingField) -> some View {
         TextField(
-            .folderName,
+            backport: .folderName,
             text: $store.editingFolderName
         )
         .autocorrectionDisabled(true)

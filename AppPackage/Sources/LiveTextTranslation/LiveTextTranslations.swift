@@ -49,7 +49,9 @@ public extension View {
                     } else {
                         // iOS 18 backport: session readiness is iOS 26 API, so the pair's installed models are
                         // checked instead. A failure without them must defer the pair rather than fail every page.
-                        guard await backportModelsInstalled(for: translator.configuration) else {
+                        let source = await translator.configuredSourceLanguage
+                        let target = await translator.configuredTargetLanguage
+                        guard await backportModelsInstalled(source: source, target: target) else {
                             await translator.modelsUnavailable(in: work.id, with: error)
                             return
                         }
@@ -65,7 +67,7 @@ public extension View {
 }
 
 /// Whether the configured pair's translation models are installed, as iOS 18 can tell without a session's readiness.
-private func backportModelsInstalled(for configuration: TranslationSession.Configuration?) async -> Bool {
-    guard let source = configuration?.source else { return false }
-    return await LanguageAvailability().status(from: source, to: configuration?.target) == .installed
+private func backportModelsInstalled(source: Locale.Language?, target: Locale.Language?) async -> Bool {
+    guard let source else { return false }
+    return await LanguageAvailability().status(from: source, to: target) == .installed
 }

@@ -68,17 +68,23 @@ public struct ReadingView: View {
         return store.showsPanel ? .automatic : .hidden
     }
 
+    /// iOS 18 backport: split out of `body`, whose single chain the Swift 6.3 type checker gave up on.
+    private var edgeEffectContent: some View {
+        content
+            .backportScrollEdgeEffectStyle(.soft, for: [.top, .bottom])
+            // The bottom edge softens only under the shown control panel; a hidden panel
+            // leaves the page edge to edge.
+            .backportScrollEdgeEffectHidden(!store.showsPanel, for: .bottom)
+    }
+
     public var body: some View {
+        let barVisibility: Visibility = store.showsPanel ? .visible : .hidden
         NavigationStack {
-            content
-                .backportScrollEdgeEffectStyle(.soft, for: [.top, .bottom])
-                // The bottom edge softens only under the shown control panel; a hidden panel
-                // leaves the page edge to edge.
-                .backportScrollEdgeEffectHidden(!store.showsPanel, for: .bottom)
+            edgeEffectContent
                 .toolbar(content: readingToolbar)
                 .toolbarTitleDisplayMode(.inline)
-                .toolbarVisibility(store.showsPanel ? .visible : .hidden, for: .navigationBar)
-                .toolbarVisibility(store.showsPanel ? .visible : .hidden, for: .statusBar)
+                .toolbarVisibility(barVisibility, for: .navigationBar)
+                .toolbarVisibility(barVisibility, for: .statusBar)
                 .toolbarBackground(.hidden, for: .navigationBar)
                 // Outside captures, the home indicator follows the controls like the status bar.
                 // The system still answers a swipe from the edge when its indicator is hidden.

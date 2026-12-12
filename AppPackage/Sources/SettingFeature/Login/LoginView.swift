@@ -85,7 +85,7 @@ struct LoginView: View {
                     .toolbarBackgroundVisibility(.hidden, for: .navigationBar)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
-                            Button(role: .cancel, action: { store.send(.cancelChallenge) })
+                            BackportRoleButton(role: .cancel, action: { store.send(.cancelChallenge) })
                         }
                     }
                 }
@@ -222,7 +222,7 @@ private struct LoginTextField: View {
                 if isPassword {
                     SecureField(description, text: $text)
                 } else {
-                    TextField(description, text: $text)
+                    TextField(backport: description, text: $text)
                 }
             }
             .labelsHidden()
